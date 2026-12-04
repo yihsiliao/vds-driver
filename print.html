@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>VDS 標籤列印</title>
+</head>
+<body>
+  <script>
+    try {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#html=')) {
+        const rawHtml = decodeURIComponent(hash.substring(6));
+        document.open();
+        document.write(rawHtml);
+        document.close();
+      } else {
+        document.body.innerHTML = '<h3 style="text-align:center;margin-top:80px;">❌ 找不到標籤資料，請返回重新列印</h3>';
+      }
+    } catch (e) {
+      document.body.innerHTML = '<h3>❌ 載入失敗：' + e.message + '</h3>';
+    }
+  </script>
+</body>
+</html>
