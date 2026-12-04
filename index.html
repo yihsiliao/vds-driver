@@ -848,15 +848,67 @@ function restoreSelection(elementId, storageKey) {
 }
 
 function updateDriverSelect(lineName) { 
-    var driverSelect = document.getElementById('driver'); var savedDriver = localStorage.getItem('vds_driver'); 
-    if (savedDriver) { 
-        for (var i = 0; i < driverSelect.options.length; i++) { 
-            if (driverSelect.options[i].value === savedDriver) { 
-                driverSelect.selectedIndex = i; var statusDiv = document.getElementById('status'); 
-                if(statusDiv) statusDiv.innerHTML = "✅ 已識別: " + savedDriver + " (v73.0 印標＋過磅全連動版)"; restoreSelection('plate', 'vds_plate'); return; 
-            } 
-        } 
-    } 
+    var driverSelect = document.getElementById('driver'); 
+    if (!driverSelect) return;
+
+    var cleanLineName = String(lineName || "").trim();
+    var savedDriver = localStorage.getItem('vds_driver'); 
+    var matchedValue = "";
+
+    // 1. 第一優先：讀取本機上次記住的司機姓名
+    if (savedDriver) {
+        for (var i = 0; i < driverSelect.options.length; i++) {
+            if (driverSelect.options[i].value === savedDriver) {
+                matchedValue = savedDriver;
+                break;
+            }
+        }
+    }
+
+    // 2. 第二優先：若無本機紀錄，用 LINE 顯示名稱智慧比對現有選單（支援包含比對，如 "劉文生 A Sanh" 命中 "劉文生"）
+    if (!matchedValue && cleanLineName) {
+        for (var j = 0; j < driverSelect.options.length; j++) {
+            var optVal = driverSelect.options[j].value;
+            if (!optVal || optVal === 'custom') continue;
+            if (optVal === cleanLineName || cleanLineName.indexOf(optVal) !== -1 || optVal.indexOf(cleanLineName) !== -1) {
+                matchedValue = optVal;
+                break;
+            }
+        }
+    }
+
+    // 3. 第三優先：若名單裡沒有此人，直接將 LINE 顯示名稱動態加入選單並自動選取
+    if (!matchedValue && cleanLineName) {
+        var newOpt = document.createElement('option');
+        newOpt.value = cleanLineName;
+        newOpt.text  = cleanLineName + " (LINE)";
+        // 插入在「自行輸入」之前
+        var customOpt = driverSelect.querySelector('option[value="custom"]');
+        if (customOpt) {
+            driverSelect.insertBefore(newOpt, customOpt);
+        } else {
+            driverSelect.appendChild(newOpt);
+        }
+        matchedValue = cleanLineName;
+    }
+
+    // 4. 套用選取結果並同步更新狀態列與印標頁籤的人員預設值
+    if (matchedValue) {
+        driverSelect.value = matchedValue;
+        localStorage.setItem('vds_driver', matchedValue);
+
+        var statusDiv = document.getElementById('status'); 
+        if (statusDiv) {
+            statusDiv.innerHTML = "✅ 已識別: " + matchedValue + " (v73.0 印標＋過磅全連動版)";
+        }
+        restoreSelection('plate', 'vds_plate');
+
+        // 同步帶入「採收印標」的運送司機與集貨員選單
+        var vhDriver = document.getElementById('vh-driver');
+        var vhCollector = document.getElementById('vh-collector');
+        if (vhDriver && !vhDriver.value) vhDriver.value = matchedValue;
+        if (vhCollector && !vhCollector.value) vhCollector.value = matchedValue;
+    }
 }
 
 function getCurrentActiveDriver() {
