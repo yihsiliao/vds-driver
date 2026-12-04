@@ -1056,8 +1056,9 @@ function submitLiffHarvestPrint() {
     if (!count || parseFloat(count) <= 0) return alert("❌ 請輸入正確的採收數量！");
 
     const isEdit = (liffHarvestMode === "EDIT" && liffEditingHarvestId);
+    const targetEditId = liffEditingHarvestId; // 🌟 先保留單號，避免 resetVhFormToCreate() 清空後取不到
     const confirmText = isEdit
-        ? `確認修改單據 #${liffEditingHarvestId.slice(-4)} 並重新列印標籤？\n\n地號：${fieldId}\n品項：${itemType}\n數量：${count} ${unit}`
+        ? `確認修改單據 #${targetEditId.slice(-4)} 並重新列印標籤？\n\n地號：${fieldId}\n品項：${itemType}\n數量：${count} ${unit}`
         : `確認送出採收登記並列印標籤？\n\n地號：${fieldId}\n品項：${itemType}\n數量：${count} ${unit}\n收貨人：${receiver}`;
     if (!confirm(confirmText)) return;
 
@@ -1066,7 +1067,7 @@ function submitLiffHarvestPrint() {
 
     const payload = {
         action: isEdit ? "LIFF_UPDATE_HARVEST" : "LIFF_SAVE_HARVEST",
-        harvestId: liffEditingHarvestId,
+        harvestId: targetEditId,
         data: {
             date: dateVal,
             fieldId: fieldId,
@@ -1094,7 +1095,8 @@ function submitLiffHarvestPrint() {
             resetVhFormToCreate();
             loadLiffTodayPrints();
             if (data.labelHtml) {
-                openPrintPreviewModal(data.labelHtml);
+                // 🌟 傳入單號（新增取 data.harvestId，修改取 targetEditId），供 LINE 外部瀏覽器列印使用
+                openPrintPreviewModal(data.labelHtml, data.harvestId || targetEditId, "");
             }
         } else {
             alert("❌ 失敗：" + ((data && data.error) || "未知錯誤"));
@@ -1314,7 +1316,8 @@ function executeLiffReprint(harvestId, targetSeq) {
         document.getElementById('loading-mask').style.display = 'none';
         if (data && data.success && data.labelHtml) {
             showToast("🖨️ 補印標籤已準備好！");
-            openPrintPreviewModal(data.labelHtml);
+            // 🌟 傳入單號與指定序號，確保在 LINE 內點擊「立即列印」跳轉外部瀏覽器時能精準帶出對應張數
+            openPrintPreviewModal(data.labelHtml, harvestId, targetSeq);
         } else {
             alert("❌ 補印失敗：" + ((data && data.error) || "未知錯誤"));
         }
@@ -1324,19 +1327,31 @@ function executeLiffReprint(harvestId, targetSeq) {
         alert("⚠️ 連線失敗，請檢查網路");
     });
 }
+let currentPrintHarvestId = "";
+let currentPrintTargetSeq = "";
 
-// 🖨️ 內嵌標籤列印預覽控制（相容手機 LINE 瀏覽器與電腦）
-function openPrintPreviewModal(labelHtml) {
+// 🖨️ 內嵌標籤列印預覽控制（相容 LINE 內建瀏覽器與外部瀏覽器）
+function openPrintPreviewModal(labelHtml, harvestId = "", targetSeq = "") {
+    if (harvestId) currentPrintHarvestId = harvestId;
+    currentPrintTargetSeq = (targetSeq !== null && targetSeq !== undefined) ? String(targetSeq) : "";
+
     const modal = document.getElementById('print-preview-modal');
     const iframe = document.getElementById('print-preview-iframe');
-    // 移除 labelHtml 內的自動 window.onload print，改由使用者點擊「立即列印」或載入完成後觸發，避免雙重列印視窗
     const cleanHtml = String(labelHtml).replace(/window\.print\(\);/g, '');
     iframe.srcdoc = cleanHtml;
     modal.style.display = 'flex';
-    setTimeout(() => triggerIframePrint(), 500);
 }
 
 function triggerIframePrint() {
+    // 🌟 若在 LINE 內建瀏覽器中，因 LINE WebView 封鎖 print()，直接以外部瀏覽器（Safari/Chrome）開啟列印頁
+    if (typeof liff !== 'undefined' && liff.isInClient() && currentPrintHarvestId) {
+        const seqParam = currentPrintTargetSeq ? `&seq=${encodeURIComponent(currentPrintTargetSeq)}` : "";
+        const printUrl = `${HARVEST_GAS_URL}?op=print_label&id=${encodeURIComponent(currentPrintHarvestId)}${seqParam}`;
+        liff.openWindow({ url: printUrl, external: true });
+        return;
+    }
+
+    // 一般瀏覽器直接呼叫列印
     const iframe = document.getElementById('print-preview-iframe');
     if (iframe && iframe.contentWindow) {
         iframe.contentWindow.focus();
