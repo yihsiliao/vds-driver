@@ -23,7 +23,7 @@
     .card { background: var(--card-bg); padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); width: 100%; max-width: 480px; margin: 0 auto; box-sizing: border-box; border: 1px solid var(--border-color); transition: background-color 0.3s, border-color 0.3s; }
     
     h3 { color: #198754; text-align: center; margin: 0 0 5px 0; font-weight: 800; font-size: 24px; }
-    .title-harvest { color: #d97706; }
+    .title-harvest { color: #14442A; }
     .sub-title { font-size: 14px; color: var(--sub-text); font-weight: 400; text-align: center; display: block; margin-bottom: 20px; }
     label { display: block; font-weight: 700; margin-top: 15px; margin-bottom: 6px; font-size: 16px; color: var(--label-color); transition: color 0.3s; }
     label span { font-weight: 400; color: var(--sub-text); font-size: 13px; margin-left: 5px; }
@@ -34,7 +34,7 @@
     .tab-container { display: flex; gap: 5px; background: var(--divider); padding: 5px; border-radius: 12px; margin-top: 10px; margin-bottom: 20px; }
     .tab-btn { flex: 1; height: 50px !important; border-radius: 8px; background: transparent; color: var(--sub-text); font-weight: bold; font-size: 16px; border: none; box-shadow: none; transition: 0.2s; cursor: pointer; }
     .tab-btn.active-driver { background: var(--card-bg); color: #198754; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    .tab-btn.active-harvest { background: var(--card-bg); color: #d97706; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .tab-btn.active-harvest { background: var(--card-bg); color: #14442A; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
     .tab-btn.active-weigh { background: var(--card-bg); color: #0d6efd; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
     .form-section { display: none; animation: fadeIn 0.3s ease-in-out; }
     .form-section.active { display: block; }
@@ -46,7 +46,7 @@
         box-sizing: border-box; color: var(--text-color); transition: 0.2s;
     }
     select:focus, input:focus { border-color: #198754; box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.2); }
-    #form-harvest select:focus, #form-harvest input:focus { border-color: #d97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2); }
+    #form-harvest select:focus, #form-harvest input:focus { border-color: #14442A; box-shadow: 0 0 0 3px rgba(20, 68, 42, 0.2); }
     #form-weigh select:focus, #form-weigh input:focus { border-color: #0d6efd; box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2); }
 
     #dest-label { color: #198754; } 
@@ -69,33 +69,6 @@
     .radio-text-main { font-size: 16px; }
     .radio-text-sub { font-size: 11px; margin-top: 1px; }
 
-    .qty-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-    .qty-card { background: var(--input-bg); border: 2px solid var(--border-color); padding: 12px; border-radius: 12px; box-sizing: border-box; }
-    .qty-card:focus-within { border-color: #d97706; }
-    .qty-title { font-weight: 800; text-align: center; margin-bottom: 10px; font-size: 16px; display: flex; flex-direction: column; }
-    .qty-title span { font-size: 11px; font-weight: 400; color: var(--sub-text); margin-top: 2px;}
-    .qty-card input { margin-bottom: 8px; height: 50px; text-align: center; padding-left: 0; }
-
-    .field-block { position: relative; margin-top: 15px; padding-top: 10px; border-top: 2px dashed var(--divider); }
-    .remove-btn { position: absolute; right: 0; top: 15px; background: #dc3545; color: white; border: none; border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: bold; height: auto !important; width: auto !important; box-shadow: none; cursor: pointer;}
-    .btn-add-field { background: #f8f9fa; border: 2px dashed #d97706; color: #d97706; width: 100%; height: 50px !important; margin-top: 15px; font-size: 16px; font-weight: bold; border-radius: 10px; cursor: pointer;}
-    [data-theme='dark'] .btn-add-field { background: #121212; }
-
-    .xingkou-group { display: none; margin-top: 10px; padding: 12px; background: #fff8e1; border-radius: 12px; border: 2px solid #ffc107; box-sizing: border-box; animation: fadeIn 0.3s ease-in-out; }
-    [data-theme='dark'] .xingkou-group { background: #332b00; border-color: #d97706; }
-    .xingkou-title { font-weight: 800; color: #d97706; font-size: 15px; margin-bottom: 8px; text-align: center; }
-    .xingkou-inputs-small { display: flex; gap: 4px; }
-    .xingkou-inputs-small input { height: 48px; text-align: center; padding-left: 0; font-size: 15px; border-color: #ffc107; width: 100%; }
-    .xingkou-inputs-small input:focus { border-color: #d97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2); }
-
-    .correction-box { background-color: #fff3cd; border: 2px solid #ffecb5; border-radius: 10px; padding: 12px; margin-top: 20px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.2s;}
-    [data-theme='dark'] .correction-box { background-color: #332b00; border-color: #665c00; }
-    .correction-box input[type="checkbox"] { width: 24px; height: 24px; accent-color: #d32f2f; margin: 0; cursor: pointer; }
-    .correction-label { display: flex; flex-direction: column; cursor: pointer; }
-    .correction-label span.main { font-weight: bold; color: #856404; font-size: 16px; }
-    [data-theme='dark'] .correction-label span.main { color: #ffecb5; }
-    .correction-label span.sub { font-size: 12px; color: #d32f2f; margin-top: 2px;}
-
     .divider { height: 1px; background: var(--divider); margin: 20px 0 10px 0; transition: background-color 0.3s; }
     
     .btn-row { display: flex; gap: 10px; margin-top: 15px; }
@@ -105,9 +78,73 @@
     .btn-go { background: linear-gradient(135deg, #198754, #146c43); } 
     .btn-arrive { background: linear-gradient(135deg, #0d6efd, #0a58ca); } 
     .btn-end { background: linear-gradient(135deg, #dc3545, #b02a37); width: 100%; margin-top: 12px; } 
-    .btn-harvest { background: linear-gradient(135deg, #d97706, #b45309); width: 100%; }
+    .btn-harvest { background: linear-gradient(135deg, #14442A, #1d5f3b); width: 100%; }
     .btn-text-main { font-size: 20px; font-weight: 800; line-height: 1.1; }
     .btn-text-sub { font-size: 13px; opacity: 0.9; margin-top: 3px; font-weight: 500; }
+
+    /* 🖨️ 採收印標品項頁籤與規格按鈕樣式 */
+    .vh-tab {
+      flex: 1;
+      height: 46px !important;
+      border-radius: 10px !important;
+      border: 2px solid var(--border-color) !important;
+      background: var(--input-bg) !important;
+      color: var(--sub-text) !important;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: none !important;
+      flex-direction: row !important;
+    }
+    .vh-tab.active {
+      background: #14442A !important;
+      color: #ffffff !important;
+      border-color: #14442A !important;
+    }
+    .vh-item-btn {
+      height: 48px !important;
+      border-radius: 10px !important;
+      border: 2px solid var(--border-color) !important;
+      background: var(--input-bg) !important;
+      color: var(--text-color) !important;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: none !important;
+      flex-direction: row !important;
+    }
+    .vh-item-btn.selected {
+      background: #e8f5e9 !important;
+      color: #14442A !important;
+      border-color: #14442A !important;
+      box-shadow: inset 0 0 0 1px #14442A !important;
+    }
+    [data-theme='dark'] .vh-item-btn.selected {
+      background: #0f291e !important;
+      color: #8BB11B !important;
+      border-color: #8BB11B !important;
+    }
+
+    /* 今日印標卡片與按鈕 */
+    .print-record-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-action-btn {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      height: 36px !important;
+      padding: 0 10px !important;
+      border-radius: 8px !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+      flex-direction: row !important;
+    }
 
     /* 過磅卡片樣式 */
     .liff-w-card { background: var(--card-bg); border: 2px solid var(--border-color); border-radius: 12px; padding: 12px; cursor: pointer; transition: 0.15s; }
@@ -149,6 +186,11 @@
     .summary-body { padding: 20px; font-size: 15px; color: var(--text-color); line-height: 1.6; white-space: pre-wrap; font-family: monospace; background-color: var(--bg-color); }
     .summary-footer { padding: 15px; background: var(--card-bg); text-align: center; border-top: 1px solid var(--border-color); }
     .btn-close-summary { width: 100%; height: 50px !important; background: #343a40; color: white; border: none; border-radius: 8px; font-size: 18px !important; font-weight: bold; cursor: pointer; }
+
+    /* 🖨️ 手機 LINE 內嵌標籤列印預覽視窗 */
+    #print-preview-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10002; flex-direction: column; }
+    .print-modal-bar { background: #14442A; color: white; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .print-modal-frame { flex: 1; width: 100%; border: none; background: #ffffff; }
   </style>
 </head>
 <body>
@@ -158,6 +200,24 @@
     <div id="loading-text">Loading...</div>
 </div>
 <div id="toast"></div>
+
+<!-- 🖨️ 標籤列印預覽視窗（解決 LINE 內建瀏覽器擋彈窗問題） -->
+<div id="print-preview-modal">
+    <div class="print-modal-bar">
+        <span style="font-weight: 800; font-size: 16px;">🖨️ 採收標籤列印預覽</span>
+        <div style="display: flex; gap: 8px;">
+            <button type="button" onclick="triggerIframePrint()"
+                    style="flex: 0 0 auto; width: auto !important; height: 40px !important; padding: 0 14px; background: #8BB11B; color: white; border-radius: 8px; font-size: 14px; font-weight: 800; box-shadow: none;">
+                🖨️ 立即列印
+            </button>
+            <button type="button" onclick="closePrintPreviewModal()"
+                    style="flex: 0 0 auto; width: auto !important; height: 40px !important; padding: 0 12px; background: #dc3545; color: white; border-radius: 8px; font-size: 14px; font-weight: 800; box-shadow: none;">
+                關閉
+            </button>
+        </div>
+    </div>
+    <iframe id="print-preview-iframe" class="print-modal-frame"></iframe>
+</div>
 
 <div id="summary-modal">
     <div class="summary-card">
@@ -191,8 +251,8 @@
           <span style="font-size: 12px; font-weight: normal; margin-top: 2px;">Chấm công</span>
       </button>
       <button class="tab-btn" id="tab-harvest" onclick="switchTab('harvest')" style="display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2;">
-          <span>🥕 採收回報</span>
-          <span style="font-size: 12px; font-weight: normal; margin-top: 2px;">Báo cáo</span>
+          <span>🖨️ 採收印標</span>
+          <span style="font-size: 12px; font-weight: normal; margin-top: 2px;">In tem</span>
       </button>
       <button class="tab-btn" id="tab-weigh" onclick="switchTab('weigh')" style="display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2;">
           <span>⚖️ 過磅紀錄</span>
@@ -200,6 +260,7 @@
       </button>
   </div>
 
+  <!-- 1. 司機打卡分頁 -->
   <div id="form-driver" class="form-section active">
       <h3>🥕VDS打卡系統🥕</h3>
       <span class="sub-title">Hệ thống chấm công tài xế</span>
@@ -256,7 +317,7 @@
       <div class="divider"></div>
 
       <label>📍 目前地點 <span>(Vị trí hiện tại)</span></label>
-  <select id="location" onchange="checkCustomInput('location'); predictDestination(); checkAndLocateField(this);">
+      <select id="location" onchange="checkCustomInput('location'); predictDestination(); checkAndLocateField(this);">
         <optgroup label="常用地點 (Thường dùng)">
           <option value="公司">🏢 公司 (Công ty)</option>
           <option value="田間(二林)">🌾 田間-二林 (Ngoài đồng - Erlin)</option>
@@ -299,7 +360,7 @@
       <input type="text" id="location-custom" class="custom-input" placeholder="輸入地點 (Nhập địa điểm)">
 
       <label id="dest-label">🏁 預計前往 <span>(Nơi đến dự kiến)</span></label>
-  <select id="destination" onchange="checkCustomInput('destination');">
+      <select id="destination" onchange="checkCustomInput('destination');">
         <option value="" disabled selected>請選擇目的地... (Chọn nơi đến)</option>
         <optgroup label="常用地點 (Thường dùng)">
           <option value="公司">🏢 公司 (Công ty)</option>
@@ -408,99 +469,140 @@
       <div id="manual-area"><div style="color: #d63384; font-weight: bold; margin-bottom:5px;">⚠️ 請點擊下方按鈕發送</div><a id="manual-btn" href="#" target="_blank"><span style="font-size:18px; font-weight:bold;">🟢 點我發送 (Nhấn vào đây)</span></a></div>
   </div>
 
+  <!-- 2. 🖨️ 採收印標分頁（完整取代原本採收回報，與戰情系統完全連動） -->
   <div id="form-harvest" class="form-section">
-      <h3 class="title-harvest">🥕採收回報🥕</h3>
-      <span class="sub-title">Báo cáo thu hoạch hàng ngày</span>
-      
-      <label>📅 1. 採收日期 <span>(Ngày thu hoạch)</span></label>
-      <input type="date" id="harvest-date" style="padding-right: 15px;">
+      <h3 class="title-harvest" id="vh-form-title">🖨️田間採收印標🖨️</h3>
+      <span class="sub-title">Đăng ký thu hoạch & In tem</span>
 
-      <label>🧑‍🌾 2. 採收班別 <span>(Đội thu hoạch)</span></label>
-      <select id="harvest-team" onchange="checkCustomInput('harvest-team'); toggleXingkou();">
-        <option value="" disabled selected>請選擇班別... (Chọn đội)</option>
-        <option value="第一班">第一班 (Đội 1)</option>
-        <option value="第二班">第二班 (Đội 2)</option>
-        <option value="第三班">第三班 (Đội 3)</option>
-        <option value="機採班">機採班 (Đội máy)</option>
-        <option value="行口班">行口班 (Hạng Công nghiệp)</option>
-        <option value="custom">✏️ 自行輸入 (Nhập tay...)</option>
-      </select>
-      <input type="text" id="harvest-team-custom" class="custom-input" placeholder="輸入班別 (Nhập tên đội)" onkeyup="toggleXingkou();">
+      <div id="vh-edit-banner" style="display: none; background: #e3f2fd; border: 1.5px solid #1565c0; color: #0d47a1; padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; font-weight: bold; justify-content: space-between; align-items: center;">
+          <span id="vh-edit-banner-text">✏️ 正在修改單據</span>
+          <button type="button" onclick="resetVhFormToCreate()" class="mini-action-btn" style="background: #6c757d;">取消修改</button>
+      </div>
 
-      <div id="fields-container">
-          <div class="field-block">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                  <label style="color:#d97706; margin:0;">📍 農地資料 (Dữ liệu khu đất) - 1</label>
-              </div>
-              <input type="text" class="f-id" id="harvest-field-id" placeholder="農地編號 (Mã khu đất / VD: A001)" style="margin-bottom:8px;">
-              <input type="number" class="f-area" placeholder="採收地數 (Diện tích / VD: 1.5)" inputmode="decimal" step="0.01">
-              
-              <div class="qty-grid">
-                  <div class="qty-card">
-                      <div class="qty-title" style="color: #198754;">🟢 安全產量 <span>(Hàng An toàn)</span></div>
-                      <input type="number" class="f-sp" placeholder="粒數 (Số củ)" min="0">
-                      <input type="number" class="f-sgl" placeholder="綠葉 (Lá xanh)" min="0">
-                      <input type="number" class="f-sb" placeholder="VDS箱子 (Thùng)" min="0">
-                  </div>
-                  <div class="qty-card">
-                      <div class="qty-title" style="color: #dc3545;">🟡 無產銷產量 <span>(Không truy xuất)</span></div>
-                      
-                      <div class="standard-np">
-                          <input type="number" class="f-np" placeholder="粒數 (Số củ)" min="0">
-                      </div>
+      <label>📅 採收日期 <span>(Ngày thu hoạch)</span></label>
+      <input type="date" id="vh-date" style="padding-right: 15px;">
 
-                      <div class="xingkou-np" style="display:none;">
-                          <div class="xingkou-inputs-small" style="margin-bottom:8px;">
-                              <input type="number" class="f-nptop" placeholder="上" min="0">
-                              <input type="number" class="f-npmid" placeholder="中" min="0">
-                              <input type="number" class="f-npbot" placeholder="下" min="0">
-                          </div>
-                      </div>
+      <label>📍 採收地號 <span>(Mã khu đất / VD: A001)</span></label>
+      <input type="text" id="vh-field-id" placeholder="例如：A001"
+             oninput="this.value = this.value.replace(/[\uff01-\uff5e]/g, ch => String.fromCharCode(ch.charCodeAt(0)-0xfee0)).replace(/\s+/g, '').toUpperCase();"
+             style="font-weight: 800; letter-spacing: 1px;">
 
-                      <input type="number" class="f-ngl" placeholder="綠葉 (Lá xanh)" min="0">
-                      <input type="number" class="f-nb" placeholder="VDS箱子 (Thùng)" min="0">
-                  </div>
-              </div>
-
-              <div class="xingkou-group">
-                  <div class="xingkou-title">📦 行口包仔 (Bao chợ)</div>
-                  <div class="xingkou-inputs">
-                      <input type="number" class="f-xtop" placeholder="上(Lớn)" min="0">
-                      <input type="number" class="f-xmid" placeholder="中(Vừa)" min="0">
-                      <input type="number" class="f-xbot" placeholder="下(Nhỏ)" min="0">
-                  </div>
-              </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+              <label>🚚 運送司機 <span>(Tài xế)</span></label>
+              <select id="vh-driver">
+                  <option value="">載入中...</option>
+              </select>
+          </div>
+          <div>
+              <label>👷 現場集貨員 <span>(Nhân viên)</span></label>
+              <select id="vh-collector">
+                  <option value="">載入中...</option>
+              </select>
           </div>
       </div>
 
-      <button type="button" class="btn-add-field" onclick="addField()">➕ 繼續新增下一塊農地 (Thêm khu đất)</button>
+      <label>🧑‍💼 收貨人 <span>(Nơi nhận hàng)</span></label>
+      <select id="vh-receiver"></select>
 
-      <label class="correction-box">
-          <input type="checkbox" id="is-correction">
-          <div class="correction-label">
-              <span class="main">☑️ 這是一筆更正紀錄 (Bản sửa lỗi)</span>
-              <span class="sub">送出後將自動覆蓋舊資料</span>
+      <label>🌱 採收品項規格 <span style="color: #dc3545;">*</span></label>
+      <input type="hidden" id="vh-selected-item" value="">
+
+      <!-- 3 大主分類頁籤 -->
+      <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+          <button type="button" class="vh-tab active" data-tab="tab-bag" onclick="switchVhItemTab('tab-bag')">📦 太空包</button>
+          <button type="button" class="vh-tab" data-tab="tab-box" onclick="switchVhItemTab('tab-box')">📦 箱子</button>
+          <button type="button" class="vh-tab" data-tab="tab-color" onclick="switchVhItemTab('tab-color')">🎨 彩色</button>
+      </div>
+
+      <!-- 1. 太空包分類 -->
+      <div id="tab-bag" class="vh-tab-content active" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '大上')">大上</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '上')">上</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '中')">中</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '下')">下</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '綜合')">綜合</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '其他')">其他</button>
+      </div>
+
+      <!-- 2. 箱子分類 -->
+      <div id="tab-box" class="vh-tab-content" style="display: none; grid-template-columns: repeat(2, 1fr); gap: 8px;">
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '大上 安全')">大上 安全</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '大上 無產銷')">大上 無產銷</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '大下 安全')">大下 安全</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '大下 無產銷')">大下 無產銷</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '上 安全')">上 安全</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '上 無產銷')">上 無產銷</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '中 安全')">中 安全</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '中 無產銷')">中 無產銷</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '下 安全')">下 安全</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '下 無產銷')">下 無產銷</button>
+          <button type="button" class="vh-item-btn" style="grid-column: span 2;" onclick="selectVhItem(this, '其他')">其他</button>
+      </div>
+
+      <!-- 3. 彩色分類 -->
+      <div id="tab-color" class="vh-tab-content" style="display: none; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '黃短')">黃短</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '黃長')">黃長</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '紫')">紫</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '白')">白</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '紅')">紅</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '綜合')">綜合</button>
+          <button type="button" class="vh-item-btn" onclick="selectVhItem(this, '其他')">其他</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px;">
+          <div>
+              <label>🔢 採收數量</label>
+              <input type="number" id="vh-count" placeholder="純數字" inputmode="numeric" min="1" style="text-align: center; padding-left: 0;">
           </div>
-      </label>
+          <div>
+              <label>📦 包裝單位</label>
+              <select id="vh-unit" style="font-size: 15px;">
+                  <option value="太空包">太空包 (需進廠過磅)</option>
+                  <option value="包">包 (固定重 64kg)</option>
+                  <option value="外購箱">外購箱 (固定重 32kg)</option>
+                  <option value="物流箱">物流箱 (固定重 25kg)</option>
+                  <option value="星/空白箱">星/空白箱 (固定重 32kg)</option>
+                  <option value="綠葉箱">綠葉箱 (固定重 20kg)</option>
+                  <option value="VDS箱">VDS箱 (固定重 32kg)</option>
+                  <option value="元氣箱">元氣箱 (固定重 32kg)</option>
+              </select>
+          </div>
+      </div>
 
       <div class="btn-row">
-        <button class="btn-harvest" onclick="submitHarvest()"><span class="btn-text-main">📤 送出確認</span><span class="btn-text-sub">Xác nhận gửi</span></button>
+          <button type="button" id="btn-vh-submit" class="btn-harvest" onclick="submitLiffHarvestPrint()">
+              <span class="btn-text-main">🖨️ 確認送出並列印標籤</span>
+              <span class="btn-text-sub">Xác nhận gửi & In tem</span>
+          </button>
       </div>
 
-      <div style="margin-top: 15px;">
-        <button type="button" onclick="queryHarvestSummary(this)" style="background-color: #ff9800; color: white; width: 100%; height: 70px !important; border: none; border-radius: 15px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
-            <span style="font-size: 20px; font-weight: 800; line-height: 1.1;">📊 查詢今日採收總覽</span>
-            <span style="font-size: 13px; opacity: 0.9; margin-top: 3px; font-weight: 500;">Xem tổng kết thu hoạch</span>
-        </button>
+      <div class="divider"></div>
+
+      <!-- 今日印標紀錄區（支援補印、修改、作廢） -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span style="font-weight: 800; font-size: 15px; color: #14442A;">📋 今日印標紀錄</span>
+          <div style="display: flex; gap: 6px;">
+              <button type="button" onclick="promptLiffManualReprint()" class="mini-action-btn" style="background: #2e7d32;">
+                  🏷️ 單號補印
+              </button>
+              <button type="button" onclick="loadLiffTodayPrints()" class="mini-action-btn" style="background: #14442A;">
+                  🔄 刷新
+              </button>
+          </div>
       </div>
 
+      <div id="liff-today-prints-list" style="display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto;">
+          <div style="text-align: center; color: var(--sub-text); padding: 20px; font-size: 13px;">切換至此分頁自動載入今日紀錄...</div>
+      </div>
   </div>
 
+  <!-- 3. 過磅紀錄分頁（連動印標） -->
   <div id="form-weigh" class="form-section">
       <h3 style="color: #0d6efd;">⚖️過磅紀錄 (連動印標)⚖️</h3>
       <span class="sub-title">Ghi chép cân xe (Liên kết phiếu in)</span>
 
-      <!-- 兩階段切換按鈕 -->
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
           <button type="button" id="btn-liff-mode-gross" onclick="switchLiffWeighMode('GROSS')"
                   style="height: 55px !important; border-radius: 12px; border: 2px solid #0d6efd; background: #e3f2fd; color: #0a58ca; font-weight: 800; font-size: 16px; box-shadow: none;">
@@ -512,7 +614,6 @@
           </button>
       </div>
 
-      <!-- 標題與重新整理按鈕 -->
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
           <span id="liff-weigh-guide" style="font-size: 14px; font-weight: bold; color: #0a58ca;">🚛 第一階段：點選「待過磅」單據登記總重</span>
           <button type="button" onclick="loadLiffPendingWeigh()"
@@ -521,19 +622,16 @@
           </button>
       </div>
 
-      <!-- 已印標待辦卡片列表容器 -->
       <div id="liff-weigh-cards" style="display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow-y: auto; padding: 10px; border: 2px dashed #90caf9; border-radius: 12px; background: var(--bg-color); margin-bottom: 15px;">
           <div style="text-align: center; color: var(--sub-text); padding: 20px; font-size: 14px;">切換至此分頁自動載入單據...</div>
       </div>
 
-      <!-- 選取卡片後才展開的重量輸入區 -->
       <div id="liff-weigh-input-zone" style="display: none; background: #f0f4c3; padding: 15px; border-radius: 12px; border: 2px solid #9e9d24; margin-bottom: 15px;">
           <div id="liff-weigh-selected-summary" style="background: #ffffff; color: #14442A; padding: 8px 10px; border-radius: 8px; font-size: 14px; font-weight: bold; margin-bottom: 10px; border: 1px solid #c5e1a5;"></div>
           <label id="liff-weigh-weight-label" style="color: #33691e; margin-top: 0;">⚖️ 請輸入地磅顯示重量 (KG)：</label>
           <input type="number" id="liff-weigh-weight-val" placeholder="輸入純數字 (KG)" inputmode="numeric" min="0"
                  style="height: 60px; font-size: 26px; font-weight: 900; text-align: center; color: #1b5e20; border-color: #558b2f; background: #ffffff; padding-left: 0;">
 
-          <!-- 出廠過空重時即時試算淨重 -->
           <div id="liff-weigh-live-net-box" style="display: none; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #9e9d24; font-size: 14px; color: #333;">
               <span>進廠總重：<b id="liff-weigh-gross-show">0</b> KG</span>
               <span style="color: #c62828; font-weight: 900; font-size: 16px;">本次淨重：<b id="liff-weigh-net-show">0</b> KG</span>
@@ -549,7 +647,7 @@
       </div>
   </div>
 
-  <div id="status">系統就緒 v72.0 (印標連動過磅版)</div>
+  <div id="status">系統就緒 v73.0 (印標＋過磅全連動版)</div>
 </div>
 
 <script>
@@ -560,6 +658,11 @@ const LIFF_ID = "2008961063-iwAJvIC3";
 const GAS_URL = "https://script.google.com/macros/s/AKfycbyD0PoIElZYUiD8Es8Jzo9cft4gKYWIWtM-ejjED3UQJcv8YwyF7SbhaPRajqyC0WsQ/exec"; 
 const HARVEST_GAS_URL = "https://script.google.com/macros/s/AKfycbzGtiRS_5_40oKb28fET2vpxsENkUOmBumX6DHyrZsbHSiXZbJOBbbixuf52Bdp0_ZL/exec";
 const ADMIN_PWD = "8888"; 
+
+const VDS_SORTED_RECEIVERS = [
+  "清洗廠", "活力東勢冰庫", "三條崙龍達", "玉豐", "好收", "西螺龍達", "吳淑玲", "佳美", "柏舟",
+  "香港", "張武雄", "清新", "許淑貞", "陳俐霖", "鹿場", "隆記", "新豐", "楊鴻龍", "農場晃晃", "其他客人"
+];
 
 function switchTab(tab) {
     document.getElementById('form-driver').classList.remove('active');
@@ -576,7 +679,8 @@ function switchTab(tab) {
     } else if (tab === 'harvest') {
         document.getElementById('form-harvest').classList.add('active');
         document.getElementById('tab-harvest').classList.add('active-harvest');
-        document.getElementById('spinner-icon').style.borderTopColor = "#d97706";
+        document.getElementById('spinner-icon').style.borderTopColor = "#14442A";
+        initLiffHarvestTab();
     } else {
         document.getElementById('form-weigh').classList.add('active');
         document.getElementById('tab-weigh').classList.add('active-weigh');
@@ -653,9 +757,6 @@ function predictDestination() {
     }
 }
 
-// ==========================================
-// ★ 司機打卡查詢小結 (保持原樣，不傳LINE) ★
-// ==========================================
 function querySummary(btnElement) {
     var driverSelect = document.getElementById('driver'); 
     var driver = driverSelect ? (driverSelect.value === 'custom' ? document.getElementById('driver-custom').value : driverSelect.value) : "";
@@ -681,55 +782,13 @@ function querySummary(btnElement) {
     .finally(function() { btnElement.innerHTML = originalHTML; btnElement.disabled = false; btnElement.style.opacity = "1"; });
 }
 
-// ==========================================
-// ★ 採收查詢小結 (正確加上傳送 LINE 聊天室功能) ★
-// ==========================================
-function queryHarvestSummary(btnElement) {
-    var date = document.getElementById('harvest-date').value;
-    if (!date) return alert("❌ 請先選擇採收日期！\n(Chọn ngày)");
-
-    var originalHTML = btnElement.innerHTML;
-    btnElement.innerHTML = `<span style="font-size: 20px; font-weight: 800;">⏳ 撈取資料中...</span>`;
-    btnElement.disabled = true; btnElement.style.opacity = "0.7";
-
-    var payload = { action: "查詢採收小結", date: date };
-
-    fetch(GAS_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow", body: JSON.stringify(payload) })
-    .then(function(response) { return response.json(); })
-    .then(function(json) {
-        if (json.summary) { 
-            document.getElementById('summary-content').innerText = json.summary; 
-            document.getElementById('summary-modal').style.display = 'flex'; 
-            
-            // ★ 將採收小結傳送到 LINE 聊天室 ★
-            if (typeof liff !== 'undefined' && liff.isInClient()) {
-                liff.sendMessages([{ type: 'text', text: json.summary }])
-                .then(() => { showToast("✅ 已將小結傳送至聊天室！"); })
-                .catch((err) => { console.error("發送小結至聊天室失敗", err); });
-            }
-        } 
-        else { alert("⚠️ " + date + " 查無採收資料。"); }
-    })
-    .catch(function(error) { console.error("Error:", error); alert("❌ 連線失敗，請檢查網路。"); })
-    .finally(function() { btnElement.innerHTML = originalHTML; btnElement.disabled = false; btnElement.style.opacity = "1"; });
-}
-
 function toggleButtons(disabled) {
     var btns = document.querySelectorAll('button');
-    btns.forEach(function(btn) { if(!btn.classList.contains('dash-btn') && !btn.classList.contains('btn-cancel') && !btn.classList.contains('btn-confirm') && !btn.classList.contains('btn-close-summary') && !btn.classList.contains('btn-theme') && !btn.classList.contains('tab-btn')) { btn.disabled = disabled; } });
-}
-
-function toggleXingkou() {
-    var teamSelect = document.getElementById('harvest-team');
-    var teamCustom = document.getElementById('harvest-team-custom').value.trim();
-    var isXingkou = false;
-
-    if (teamSelect.value === '行口班') { isXingkou = true; } 
-    else if (teamSelect.value === 'custom' && teamCustom === '行口班') { isXingkou = true; }
-
-    document.querySelectorAll('.xingkou-group').forEach(group => { group.style.display = isXingkou ? 'block' : 'none'; });
-    document.querySelectorAll('.standard-np').forEach(el => { el.style.display = isXingkou ? 'none' : 'block'; });
-    document.querySelectorAll('.xingkou-np').forEach(el => { el.style.display = isXingkou ? 'block' : 'none'; });
+    btns.forEach(function(btn) {
+        if(!btn.classList.contains('dash-btn') && !btn.classList.contains('btn-cancel') && !btn.classList.contains('btn-confirm') && !btn.classList.contains('btn-close-summary') && !btn.classList.contains('btn-theme') && !btn.classList.contains('tab-btn') && !btn.classList.contains('vh-tab') && !btn.classList.contains('vh-item-btn') && !btn.classList.contains('mini-action-btn')) {
+            btn.disabled = disabled;
+        }
+    });
 }
 
 window.onload = function() {
@@ -744,13 +803,7 @@ window.onload = function() {
           if(!found) { locSelect.value = 'custom'; document.getElementById('location-custom').value = lastDest; checkCustomInput('location'); } 
       }
       checkTaskCustom();
-
-      document.getElementById('harvest-date').valueAsDate = new Date();
-      loadHistory('harvest-team', 'vds_history_harvest_team');
-      var savedFieldId = localStorage.getItem('vds_history_harvest_field');
-      if(savedFieldId) { var firstField = document.getElementById('harvest-field-id'); if (firstField) firstField.value = savedFieldId; }
-
-      toggleXingkou();
+      document.getElementById('vh-date').valueAsDate = new Date();
   } catch(e) { console.warn("Init history error:", e); }
   
   liff.init({ liffId: LIFF_ID }).then(function() {
@@ -800,10 +853,16 @@ function updateDriverSelect(lineName) {
         for (var i = 0; i < driverSelect.options.length; i++) { 
             if (driverSelect.options[i].value === savedDriver) { 
                 driverSelect.selectedIndex = i; var statusDiv = document.getElementById('status'); 
-                if(statusDiv) statusDiv.innerHTML = "✅ 已識別: " + savedDriver + " (v72.0 印標連動過磅版)"; restoreSelection('plate', 'vds_plate'); return; 
+                if(statusDiv) statusDiv.innerHTML = "✅ 已識別: " + savedDriver + " (v73.0 印標＋過磅全連動版)"; restoreSelection('plate', 'vds_plate'); return; 
             } 
         } 
     } 
+}
+
+function getCurrentActiveDriver() {
+    var driverSelect = document.getElementById('driver');
+    if (!driverSelect) return "";
+    return driverSelect.value === 'custom' ? document.getElementById('driver-custom').value.trim() : driverSelect.value;
 }
 
 function processClick(actionType) {
@@ -878,199 +937,421 @@ function showToast(text) {
 }
 
 // ==========================================
-// ★ 動態新增農地邏輯 ★
+// ★ 🖨️ 田間採收印標系統（與戰情系統完全連動） ★
 // ==========================================
-let fieldCounter = 1;
-function addField() {
-    fieldCounter++;
-    const container = document.getElementById('fields-container');
-    const newField = document.createElement('div');
-    newField.className = 'field-block';
-    
-    var teamSelect = document.getElementById('harvest-team');
-    var teamCustom = document.getElementById('harvest-team-custom').value.trim();
-    var isXingkou = (teamSelect.value === '行口班' || (teamSelect.value === 'custom' && teamCustom === '行口班'));
-    var xingkouDisplay = isXingkou ? 'block' : 'none';
-    var standardDisplay = isXingkou ? 'none' : 'block';
+let liffHarvestMode = "CREATE";
+let liffEditingHarvestId = "";
+let liffWorkerListCache = [];
+let liffTodayPrintsCache = [];
 
-    newField.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <label style="color:#d97706; margin:0;">📍 農地資料 (Dữ liệu khu đất) - ${fieldCounter}</label>
-            <button type="button" class="remove-btn" onclick="this.parentElement.parentElement.remove()">移除 (Xóa)</button>
-        </div>
-        <input type="text" class="f-id" placeholder="農地編號 (Mã khu đất / VD: A001)" style="margin-bottom:8px;">
-        <input type="number" class="f-area" placeholder="採收地數 (Diện tích / VD: 1.5)" inputmode="decimal" step="0.01">
-        
-        <div class="qty-grid">
-            <div class="qty-card">
-                <div class="qty-title" style="color: #198754;">🟢 安全產量 <span>(Hàng An toàn)</span></div>
-                <input type="number" class="f-sp" placeholder="粒數 (Số củ)" min="0">
-                <input type="number" class="f-sgl" placeholder="綠葉 (Lá xanh)" min="0">
-                <input type="number" class="f-sb" placeholder="VDS箱子 (Thùng)" min="0">
-            </div>
-            <div class="qty-card">
-                <div class="qty-title" style="color: #dc3545;">🟡 無產銷產量 <span>(Không truy xuất)</span></div>
-                
-                <div class="standard-np" style="display: ${standardDisplay};">
-                    <input type="number" class="f-np" placeholder="粒數 (Số củ)" min="0">
-                </div>
-                <div class="xingkou-np" style="display: ${xingkouDisplay};">
-                    <div class="xingkou-inputs-small" style="margin-bottom:8px;">
-                        <input type="number" class="f-nptop" placeholder="上" min="0">
-                        <input type="number" class="f-npmid" placeholder="中" min="0">
-                        <input type="number" class="f-npbot" placeholder="下" min="0">
-                    </div>
-                </div>
+function initLiffHarvestTab() {
+    const dateInput = document.getElementById('vh-date');
+    if (dateInput && !dateInput.value) {
+        dateInput.valueAsDate = new Date();
+    }
 
-                <input type="number" class="f-ngl" placeholder="綠葉 (Lá xanh)" min="0">
-                <input type="number" class="f-nb" placeholder="VDS箱子 (Thùng)" min="0">
-            </div>
-        </div>
+    const rxSelect = document.getElementById('vh-receiver');
+    if (rxSelect && rxSelect.options.length === 0) {
+        rxSelect.innerHTML = VDS_SORTED_RECEIVERS.map(r => `<option value="${r}">${r}</option>`).join('');
+    }
 
-        <div class="xingkou-group" style="display: ${xingkouDisplay};">
-            <div class="xingkou-title">📦 行口包仔 (Bao chợ)</div>
-            <div class="xingkou-inputs">
-                <input type="number" class="f-xtop" placeholder="上(Lớn)" min="0">
-                <input type="number" class="f-xmid" placeholder="中(Vừa)" min="0">
-                <input type="number" class="f-xbot" placeholder="下(Nhỏ)" min="0">
-            </div>
-        </div>
-    `;
-    container.appendChild(newField);
-    newField.scrollIntoView({ behavior: "smooth", block: "center" });
+    loadLiffWorkerList();
+    loadLiffTodayPrints();
 }
 
-// ==========================================
-// ★ 採收回報邏輯 (V71.0 由後端結合過磅與生成訊息) ★
-// ==========================================
-function submitHarvest() {
-    var date = document.getElementById('harvest-date').value;
-    var teamSelect = document.getElementById('harvest-team');
-    var team = teamSelect.value === 'custom' ? document.getElementById('harvest-team-custom').value.trim() : teamSelect.value;
-    var isCorrection = document.getElementById('is-correction').checked; 
-    var isXingkou = (team === '行口班');
+function loadLiffWorkerList() {
+    const driverSelect = document.getElementById('vh-driver');
+    const collectorSelect = document.getElementById('vh-collector');
+    if (!driverSelect || !collectorSelect) return;
 
-    if (!date) return alert("❌ 請選擇採收日期！\n(Chọn ngày)");
-    if (!team) return alert("❌ 請選擇或輸入採收班別！\n(Chọn đội)");
-
-    const fieldBlocks = document.querySelectorAll('.field-block');
-    let fieldsData = []; 
-    let hasError = false;
-
-    fieldBlocks.forEach((block, index) => {
-        let fid = block.querySelector('.f-id').value.trim();
-        let area = block.querySelector('.f-area').value.trim();
-        
-        let sp = parseInt(block.querySelector('.f-sp').value) || 0;
-        let sgl = parseInt(block.querySelector('.f-sgl').value) || 0;
-        let sb = parseInt(block.querySelector('.f-sb').value) || 0;
-        let ngl = parseInt(block.querySelector('.f-ngl').value) || 0;
-        let nb = parseInt(block.querySelector('.f-nb').value) || 0;
-        
-        let np = 0, npTop = 0, npMid = 0, npBot = 0;
-        if (isXingkou) {
-            let npTopEl = block.querySelector('.f-nptop');
-            let npMidEl = block.querySelector('.f-npmid');
-            let npBotEl = block.querySelector('.f-npbot');
-            if (npTopEl) npTop = parseInt(npTopEl.value) || 0;
-            if (npMidEl) npMid = parseInt(npMidEl.value) || 0;
-            if (npBotEl) npBot = parseInt(npBotEl.value) || 0;
-        } else {
-            let npEl = block.querySelector('.f-np');
-            if (npEl) np = parseInt(npEl.value) || 0;
+    const activeDriver = getCurrentActiveDriver();
+    const fillOptions = (list) => {
+        const merged = Array.from(new Set([...(list || []), ...(activeDriver ? [activeDriver] : [])]));
+        const html = '<option value="">-- 請選擇人員 --</option>' +
+                     merged.map(n => `<option value="${n}">${n}</option>`).join('');
+        driverSelect.innerHTML = html;
+        collectorSelect.innerHTML = html;
+        if (activeDriver && merged.includes(activeDriver)) {
+            if (!driverSelect.value) driverSelect.value = activeDriver;
+            if (!collectorSelect.value) collectorSelect.value = activeDriver;
         }
-        
-        let xtop = 0, xmid = 0, xbot = 0;
-        let xTopEl = block.querySelector('.f-xtop');
-        let xMidEl = block.querySelector('.f-xmid');
-        let xBotEl = block.querySelector('.f-xbot');
-        if (xTopEl) xtop = parseInt(xTopEl.value) || 0;
-        if (xMidEl) xmid = parseInt(xMidEl.value) || 0;
-        if (xBotEl) xbot = parseInt(xBotEl.value) || 0;
+    };
 
-        if (!fid) { alert(`❌ 請輸入第 ${index + 1} 塊地的「農地編號」！\n(Nhập mã khu đất)`); hasError = true; return; }
-        if (!area) { alert(`❌ 請輸入農地 ${fid} 的「地數」！\n(Nhập diện tích)`); hasError = true; return; }
-        
-        let totalPieces = sp + (isXingkou ? (npTop + npMid + npBot) : np);
-        let totalBoxKg = (sgl * 20) + (sb * 32) + (ngl * 20) + (nb * 32) + ((xtop + xmid + xbot) * 64);
-        
-        if (totalPieces === 0 && totalBoxKg === 0) { 
-            alert(`⚠️ 農地 ${fid} 必須至少填寫一項產量！\n(Nhập sản lượng)`); hasError = true; return; 
-        }
+    if (liffWorkerListCache.length > 0) {
+        fillOptions(liffWorkerListCache);
+        return;
+    }
 
-        let areaFloat = parseFloat(area);
-        let avgPieces = "0";
-        let avgBags = "0";
-        let displayAvgText = "0";
-
-        if (areaFloat > 0) {
-            if (totalBoxKg > 0) {
-                let totalKg = (totalPieces * 750) + totalBoxKg;
-                let totalBagsVal = totalKg / 64;
-                avgBags = (totalBagsVal / areaFloat).toFixed(1);
-                if (avgBags.endsWith(".0")) avgBags = avgBags.slice(0, -2);
-                displayAvgText = `${avgBags} 包/分 (折合)`;
-            } else if (totalPieces > 0) {
-                avgPieces = (totalPieces / areaFloat).toFixed(1);
-                if (avgPieces.endsWith(".0")) avgPieces = avgPieces.slice(0, -2);
-                displayAvgText = `${avgPieces} 粒/分`;
+    fetch(`${HARVEST_GAS_URL}?op=worker_list`)
+        .then(res => res.json())
+        .then(json => {
+            if (json && json.success && Array.isArray(json.data)) {
+                liffWorkerListCache = json.data;
+                fillOptions(json.data);
             }
-        }
-
-        fieldsData.push({ 
-            fieldId: fid, area: area, 
-            safePieces: sp, safeGL: sgl, safeBoxes: sb, 
-            nocertPieces: np, nocertGL: ngl, nocertBoxes: nb, 
-            xTop: xtop, xMid: xmid, xBot: xbot,
-            ncTop: npTop, ncMid: npMid, ncBot: npBot,
-            avgPieces: avgPieces, avgBags: avgBags, displayAvgText: displayAvgText
+        })
+        .catch(() => {
+            fillOptions(["劉文生", "阮謝練", "郭文統", "林冠宇", "陳衍介", "黃庭霖", "張功維"]);
         });
+}
+
+function switchVhItemTab(tabId) {
+    document.querySelectorAll('.vh-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
     });
+    document.querySelectorAll('.vh-tab-content').forEach(content => {
+        content.style.display = (content.id === tabId) ? 'grid' : 'none';
+    });
+}
 
-    if (hasError || fieldsData.length === 0) return;
+function selectVhItem(btn, itemName) {
+    document.querySelectorAll('.vh-item-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('vh-selected-item').value = itemName;
 
-    let confirmMsg = isCorrection ? "⚠️ 【注意：此為更正紀錄】\n您即將送出以下更正資料：\n\n" : "您即將送出以下採收資料：\n\n";
-    fieldsData.forEach(f => { confirmMsg += `📍 ${f.fieldId} (${f.area} 分) ➔ 均量 ${f.displayAvgText}\n`; });
-    confirmMsg += "\n請問數字確認無誤嗎？\n(Xác nhận gửi?)";
+    const parentTabId = btn.parentElement ? btn.parentElement.id : '';
+    const unitSelect = document.getElementById('vh-unit');
+    if (unitSelect) {
+        if (parentTabId === 'tab-bag') {
+            unitSelect.value = "太空包";
+        } else if (parentTabId === 'tab-box' || parentTabId === 'tab-color') {
+            unitSelect.value = String(itemName || '').includes('元氣') ? "元氣箱" : "VDS箱";
+        }
+    }
+}
 
-    if (!confirm(confirmMsg)) return;
+function resetVhFormToCreate() {
+    liffHarvestMode = "CREATE";
+    liffEditingHarvestId = "";
+    document.getElementById('vh-form-title').innerText = "🖨️田間採收印標🖨️";
+    document.getElementById('vh-edit-banner').style.display = "none";
 
-    if (teamSelect.value === 'custom') saveHistory(team, 'vds_history_harvest_team');
-    localStorage.setItem('vds_history_harvest_field', fieldsData[0].fieldId);
+    const subBtn = document.getElementById('btn-vh-submit');
+    subBtn.disabled = false;
+    subBtn.style.background = "linear-gradient(135deg, #14442A, #1d5f3b)";
+    subBtn.innerHTML = `<span class="btn-text-main">🖨️ 確認送出並列印標籤</span><span class="btn-text-sub">Xác nhận gửi & In tem</span>`;
+
+    document.getElementById('vh-field-id').value = "";
+    document.getElementById('vh-selected-item').value = "";
+    document.getElementById('vh-count').value = "";
+    document.getElementById('vh-unit').selectedIndex = 0;
+    document.querySelectorAll('.vh-item-btn').forEach(b => b.classList.remove('selected'));
+    switchVhItemTab('tab-bag');
+}
+
+function submitLiffHarvestPrint() {
+    const activeDriver = getCurrentActiveDriver();
+    const fieldId   = document.getElementById('vh-field-id').value.trim().toUpperCase();
+    const dateVal   = document.getElementById('vh-date').value;
+    const driver    = document.getElementById('vh-driver').value || activeDriver;
+    const collector = document.getElementById('vh-collector').value;
+    const receiver  = document.getElementById('vh-receiver').value;
+    const itemType  = document.getElementById('vh-selected-item').value;
+    const count     = document.getElementById('vh-count').value;
+    const unit      = document.getElementById('vh-unit').value;
+
+    if (!dateVal) return alert("❌ 請選擇採收日期！");
+    if (!fieldId) return alert("❌ 請輸入採收地號！");
+    if (!itemType) return alert("❌ 請選擇採收品項規格！");
+    if (!count || parseFloat(count) <= 0) return alert("❌ 請輸入正確的採收數量！");
+
+    const isEdit = (liffHarvestMode === "EDIT" && liffEditingHarvestId);
+    const confirmText = isEdit
+        ? `確認修改單據 #${liffEditingHarvestId.slice(-4)} 並重新列印標籤？\n\n地號：${fieldId}\n品項：${itemType}\n數量：${count} ${unit}`
+        : `確認送出採收登記並列印標籤？\n\n地號：${fieldId}\n品項：${itemType}\n數量：${count} ${unit}\n收貨人：${receiver}`;
+    if (!confirm(confirmText)) return;
 
     document.getElementById('loading-mask').style.display = 'flex';
-    document.getElementById('loading-text').innerText = "資料計算與傳送中...";
+    document.getElementById('loading-text').innerText = isEdit ? "正在同步修改並產生標籤..." : "正在建立採收單並產生標籤...";
 
-    var payload = { action: "採收回報_多筆", date: date, team: team, isCorrection: isCorrection, fields: fieldsData };
+    const payload = {
+        action: isEdit ? "LIFF_UPDATE_HARVEST" : "LIFF_SAVE_HARVEST",
+        harvestId: liffEditingHarvestId,
+        data: {
+            date: dateVal,
+            fieldId: fieldId,
+            driver: driver,
+            collector: collector,
+            receiver: receiver,
+            itemType: itemType,
+            count: count,
+            unit: unit,
+            user: activeDriver || driver || "LIFF現場人員"
+        }
+    };
 
-    fetch(GAS_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow", body: JSON.stringify(payload) })
-    .then(response => response.json())
-    .then(data => {
-        if(data.result === "success") {
-            if (typeof liff !== 'undefined' && liff.isInClient()) {
-                let linePayload = data.flexMessage ? data.flexMessage : { type: 'text', text: data.messageText };
-                
-                liff.sendMessages([linePayload]).then(() => {
-                    document.getElementById('loading-mask').style.display = 'none'; 
-                    showToast(isCorrection ? "✅ 更正回報成功！" : "✅ 回報成功！"); 
-                    setTimeout(() => liff.closeWindow(), 1500);
-                }).catch((err) => { 
-                    document.getElementById('loading-mask').style.display = 'none'; alert("資料已寫入，但發送 LINE 失敗: " + err); 
-                });
-            } else {
-                document.getElementById('loading-mask').style.display = 'none'; showToast("✅ 網頁測試成功"); 
-                alert("網頁版不支援顯示華麗卡片，但資料已成功寫入！");
-            }
-        } else { document.getElementById('loading-mask').style.display = 'none'; alert("❌ 寫入失敗：" + data.msg); }
+    fetch(HARVEST_GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: JSON.stringify(payload)
     })
-    .catch(error => { document.getElementById('loading-mask').style.display = 'none'; alert("⚠️ 連線失敗，請檢查網路。"); });
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('loading-mask').style.display = 'none';
+        if (data && data.success) {
+            showToast(isEdit ? "✅ 修改並產生新標籤成功！" : "✅ 採收印標建檔成功！");
+            resetVhFormToCreate();
+            loadLiffTodayPrints();
+            if (data.labelHtml) {
+                openPrintPreviewModal(data.labelHtml);
+            }
+        } else {
+            alert("❌ 失敗：" + ((data && data.error) || "未知錯誤"));
+        }
+    })
+    .catch(() => {
+        document.getElementById('loading-mask').style.display = 'none';
+        alert("⚠️ 連線失敗，請檢查網路後重試");
+    });
+}
+
+function loadLiffTodayPrints() {
+    const activeDriver = getCurrentActiveDriver();
+    const container = document.getElementById('liff-today-prints-list');
+    if (!container) return;
+
+    if (!activeDriver) {
+        container.innerHTML = `<div style="text-align:center; color:#d32f2f; padding:16px; font-size:13px; font-weight:bold;">⚠️ 請先在「司機打卡」分頁選擇人員姓名！</div>`;
+        return;
+    }
+
+    container.innerHTML = `<div style="text-align:center; color:#14442A; padding:16px; font-size:13px;">⏳ 正在讀取【${activeDriver}】今日印標紀錄...</div>`;
+
+    fetch(`${HARVEST_GAS_URL}?op=today_prints&driver=${encodeURIComponent(activeDriver)}`)
+        .then(res => res.json())
+        .then(json => {
+            if (json && json.success) {
+                liffTodayPrintsCache = json.data || [];
+                renderLiffTodayPrints(liffTodayPrintsCache);
+            } else {
+                container.innerHTML = `<div style="text-align:center; color:#dc3545; padding:16px; font-size:13px;">❌ 讀取失敗：${(json && json.error) || '未知錯誤'}</div>`;
+            }
+        })
+        .catch(() => {
+            container.innerHTML = `<div style="text-align:center; color:#dc3545; padding:16px; font-size:13px;">⚠️ 連線失敗，請按「刷新」重試</div>`;
+        });
+}
+
+function renderLiffTodayPrints(records) {
+    const container = document.getElementById('liff-today-prints-list');
+    if (!records || records.length === 0) {
+        container.innerHTML = `<div style="text-align:center; color:var(--sub-text); padding:20px; font-size:13px; border:1px dashed var(--border-color); border-radius:10px;">今日尚無印標紀錄</div>`;
+        return;
+    }
+
+    container.innerHTML = records.map(r => {
+        const canEdit = (r.status === '待過磅' || r.status === '免過磅結案');
+        const statusColor = r.status === '免過磅結案' ? '#198754' : '#0d6efd';
+        return `
+            <div class="print-record-card">
+                <div style="flex: 1; min-width: 0;">
+                    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 5px;">
+                        <span style="font-weight: 900; font-size: 16px; color: #14442A;">📍 ${r.fieldId}</span>
+                        <span style="font-size: 12px; background: #e8f5e9; color: #14442A; padding: 2px 6px; border-radius: 5px; font-weight: bold;">${r.item}</span>
+                    </div>
+                    <div style="font-size: 13px; color: var(--sub-text); margin-top: 4px;">
+                        數量：<b>${r.count}</b> ${r.unit} ｜ <b style="color: ${statusColor};">${r.status}</b>
+                    </div>
+                    <div style="font-size: 11px; color: var(--sub-text); font-family: monospace; margin-top: 2px;">${r.id}</div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; flex-shrink: 0;">
+                    <button type="button" onclick="reprintLiffHarvest('${r.id}', '${r.unit}', ${r.count})" class="mini-action-btn" style="background: #14442A;">
+                        🖨️ 補印
+                    </button>
+                    ${canEdit ? `
+                        <button type="button" onclick="editLiffHarvest('${r.id}')" class="mini-action-btn" style="background: #0d6efd;">
+                            ✏️ 修改
+                        </button>
+                        <button type="button" onclick="deleteLiffHarvest('${r.id}')" class="mini-action-btn" style="background: #dc3545;">
+                            🗑️ 作廢
+                        </button>
+                    ` : ''}
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function editLiffHarvest(harvestId) {
+    const matched = liffTodayPrintsCache.find(r => r.id === harvestId);
+    if (!matched) return alert("找不到此單據資料，請按「刷新」後再試！");
+
+    liffHarvestMode = "EDIT";
+    liffEditingHarvestId = harvestId;
+
+    document.getElementById('vh-form-title').innerText = `✏️ 修改採收印標 (#${harvestId.slice(-4)})`;
+    document.getElementById('vh-edit-banner').style.display = "flex";
+    document.getElementById('vh-edit-banner-text').innerText = `✏️ 正在修改單據：${matched.fieldId} (${matched.item})`;
+
+    const subBtn = document.getElementById('btn-vh-submit');
+    subBtn.style.background = "linear-gradient(135deg, #0d6efd, #0a58ca)";
+    subBtn.innerHTML = `<span class="btn-text-main">✏️ 確認修改並重新印標</span><span class="btn-text-sub">Cập nhật & In lại tem</span>`;
+
+    if (matched.date) document.getElementById('vh-date').value = matched.date;
+    document.getElementById('vh-field-id').value = matched.fieldId;
+    document.getElementById('vh-count').value = matched.count;
+
+    const rxSelect = document.getElementById('vh-receiver');
+    if (matched.receiver && rxSelect) rxSelect.value = matched.receiver;
+
+    const driverSelect = document.getElementById('vh-driver');
+    if (matched.driver && driverSelect) {
+        if (!Array.from(driverSelect.options).some(o => o.value === matched.driver)) {
+            driverSelect.add(new Option(matched.driver, matched.driver));
+        }
+        driverSelect.value = matched.driver;
+    }
+
+    const collectorSelect = document.getElementById('vh-collector');
+    if (matched.collector && collectorSelect) {
+        if (!Array.from(collectorSelect.options).some(o => o.value === matched.collector)) {
+            collectorSelect.add(new Option(matched.collector, matched.collector));
+        }
+        collectorSelect.value = matched.collector;
+    }
+
+    let targetBtn = null;
+    document.querySelectorAll('.vh-item-btn').forEach(btn => {
+        if (btn.innerText.trim() === String(matched.item || '').trim()) targetBtn = btn;
+    });
+    if (targetBtn) {
+        switchVhItemTab(targetBtn.parentElement.id);
+        selectVhItem(targetBtn, matched.item);
+    } else {
+        document.getElementById('vh-selected-item').value = matched.item;
+    }
+
+    const unitSelect = document.getElementById('vh-unit');
+    if (matched.unit && unitSelect) unitSelect.value = matched.unit;
+
+    document.getElementById('form-harvest').scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function deleteLiffHarvest(harvestId) {
+    if (!confirm(`確定要作廢這張採收印標單據嗎？\n單號：${harvestId}`)) return;
+
+    const activeDriver = getCurrentActiveDriver();
+    document.getElementById('loading-mask').style.display = 'flex';
+    document.getElementById('loading-text').innerText = "正在作廢單據...";
+
+    fetch(HARVEST_GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: JSON.stringify({
+            action: "LIFF_DELETE_HARVEST",
+            harvestId: harvestId,
+            user: activeDriver
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('loading-mask').style.display = 'none';
+        if (data && data.success) {
+            showToast("✅ 單據已作廢！");
+            loadLiffTodayPrints();
+        } else {
+            alert("❌ 作廢失敗：" + ((data && data.error) || "未知錯誤"));
+        }
+    })
+    .catch(() => {
+        document.getElementById('loading-mask').style.display = 'none';
+        alert("⚠️ 連線失敗，請檢查網路");
+    });
+}
+
+function reprintLiffHarvest(harvestId, unit, count) {
+    let targetSeq = null;
+    const totalCount = parseInt(count, 10) || 1;
+    if (unit === "太空包" && totalCount > 1) {
+        const input = prompt(
+            `此單據共有 ${totalCount} 包太空包。\n• 直接按「確定」：補印全部 ${totalCount} 張\n• 輸入數字 (1 ~ ${totalCount})：僅補印該張序號貼紙`,
+            ""
+        );
+        if (input === null) return;
+        if (input.trim() !== "") {
+            const num = parseInt(input.trim(), 10);
+            if (isNaN(num) || num < 1 || num > totalCount) {
+                return alert(`請輸入 1 到 ${totalCount} 之間的數字，或留空補印全部！`);
+            }
+            targetSeq = num;
+        }
+    }
+    executeLiffReprint(harvestId, targetSeq);
+}
+
+function promptLiffManualReprint() {
+    const rawId = prompt("請輸入要補印的完整採收單號：\n（例如：VDS-H-261204-143022-123）", "VDS-H-");
+    if (rawId === null) return;
+    const cleanId = rawId.trim().toUpperCase();
+    if (!cleanId || cleanId === "VDS-H-") return alert("請輸入有效的採收單號！");
+
+    const seqInput = prompt("• 直接按「確定」：補印整批全部張數\n• 若為太空包且只需補印特定第幾張，請輸入數字（如 2）：", "");
+    if (seqInput === null) return;
+    const targetSeq = seqInput.trim() !== "" ? parseInt(seqInput.trim(), 10) : null;
+    executeLiffReprint(cleanId, targetSeq);
+}
+
+function executeLiffReprint(harvestId, targetSeq) {
+    const activeDriver = getCurrentActiveDriver();
+    document.getElementById('loading-mask').style.display = 'flex';
+    document.getElementById('loading-text').innerText = "正在產生補印標籤...";
+
+    fetch(HARVEST_GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: JSON.stringify({
+            action: "LIFF_REPRINT_HARVEST",
+            harvestId: harvestId,
+            user: activeDriver,
+            targetSeq: targetSeq
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('loading-mask').style.display = 'none';
+        if (data && data.success && data.labelHtml) {
+            showToast("🖨️ 補印標籤已準備好！");
+            openPrintPreviewModal(data.labelHtml);
+        } else {
+            alert("❌ 補印失敗：" + ((data && data.error) || "未知錯誤"));
+        }
+    })
+    .catch(() => {
+        document.getElementById('loading-mask').style.display = 'none';
+        alert("⚠️ 連線失敗，請檢查網路");
+    });
+}
+
+// 🖨️ 內嵌標籤列印預覽控制（相容手機 LINE 瀏覽器與電腦）
+function openPrintPreviewModal(labelHtml) {
+    const modal = document.getElementById('print-preview-modal');
+    const iframe = document.getElementById('print-preview-iframe');
+    // 移除 labelHtml 內的自動 window.onload print，改由使用者點擊「立即列印」或載入完成後觸發，避免雙重列印視窗
+    const cleanHtml = String(labelHtml).replace(/window\.print\(\);/g, '');
+    iframe.srcdoc = cleanHtml;
+    modal.style.display = 'flex';
+    setTimeout(() => triggerIframePrint(), 500);
+}
+
+function triggerIframePrint() {
+    const iframe = document.getElementById('print-preview-iframe');
+    if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+    }
+}
+
+function closePrintPreviewModal() {
+    document.getElementById('print-preview-modal').style.display = 'none';
+    document.getElementById('print-preview-iframe').srcdoc = "";
 }
 
 // ==========================================
-// ★ V64.0 司機專用：GPS 多邊形電子圍籬定位 ★
+// ★ 司機 GPS 定位邏輯 ★
 // ==========================================
-let cachedFields = null;
-
 function checkAndLocateField(selectElement) {
     var val = selectElement.value;
     if (val.includes("田間")) {
@@ -1079,106 +1360,18 @@ function checkAndLocateField(selectElement) {
 }
 
 function doDriverAutoLocate(selectElement, originalValue) {
-    if (!navigator.geolocation) {
-        alert("❌ 您的設備或瀏覽器不支援 GPS 定位！");
-        return;
-    }
-
-    showToast("⏳ 正在取得 GPS 座標並比對圖資...");
-
+    if (!navigator.geolocation) return;
+    showToast("⏳ 正在取得 GPS 座標...");
     navigator.geolocation.getCurrentPosition(
         function(pos) {
             let lat = pos.coords.latitude;
             let lon = pos.coords.longitude;
-            
-            let driverName = document.getElementById('driver') ? document.getElementById('driver').value : "未知司機";
-            if (driverName === 'custom') driverName = document.getElementById('driver-custom').value;
-
+            let driverName = getCurrentActiveDriver() || "未知司機";
             fetch(GAS_URL + `?op=save_gps&driver=${encodeURIComponent(driverName)}&lat=${lat}&lon=${lon}`, { mode: 'no-cors' });
-            liff.sendMessages([{ type: 'text', text: msg }]).then(() => liff.closeWindow());
         },
-        function(err) {
-            liff.sendMessages([{ type: 'text', text: msg }]).then(() => liff.closeWindow());
-        },
+        function() {},
         { enableHighAccuracy: true, timeout: 4000, maximumAge: 0 }
     );
-}
-
-function matchDriverField(lat, lon, selectElement, originalValue) {
-    let matchedField = null;
-    let minDistance = Infinity;
-    let nearestField = null;
-
-    function parsePolygon(coordString) {
-        return coordString.split(';').map(pt => {
-            let coords = pt.split(',');
-            return [parseFloat(coords[0].trim()), parseFloat(coords[1].trim())];
-        }).filter(p => !isNaN(p[0]) && !isNaN(p[1]));
-    }
-
-    for (let i = 0; i < cachedFields.length; i++) {
-        let field = cachedFields[i];
-        let polygon = parsePolygon(field.coords);
-        if (polygon.length < 3) continue;
-
-        if (isPointInPolygon([lat, lon], polygon)) {
-            matchedField = field;
-            break;
-        }
-
-        let dist = getHaversineDistance(lat, lon, polygon[0][0], polygon[0][1]);
-        if (dist < minDistance) {
-            minDistance = dist;
-            nearestField = field;
-        }
-    }
-
-    let finalTarget = null;
-    if (matchedField) {
-        finalTarget = matchedField;
-        showToast("📍 定位成功：您正位於田區內！");
-    } else if (nearestField && minDistance <= 0.01) { 
-        finalTarget = nearestField;
-        showToast("📍 定位成功：已為您抓取最近的農地！");
-    }
-
-    if (finalTarget) {
-        let parts = finalTarget.info.split('/');
-        let fieldId = parts[0] ? parts[0].trim() : finalTarget.info;
-        
-        selectElement.value = 'custom';
-        let customInputId = selectElement.id + '-custom'; 
-        let customInput = document.getElementById(customInputId);
-        
-        customInput.value = originalValue + "-" + fieldId;
-        customInput.style.display = 'block';
-        
-        customInput.style.backgroundColor = "#d1e7dd";
-        setTimeout(() => { customInput.style.backgroundColor = ""; }, 1500);
-    } else {
-        showToast("⚠️ 附近沒找到符合的農地，請手動輸入");
-    }
-}
-
-function isPointInPolygon(point, vs) {
-    var x = point[0], y = point[1]; 
-    var inside = false;
-    for (var i = 0, j = vs.length - 1; i < vs.length; j = i++) {
-        var xi = vs[i][0], yi = vs[i][1];
-        var xj = vs[j][0], yj = vs[j][1];
-        var intersect = ((yi > y) != (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
-        if (intersect) inside = !inside;
-    }
-    return inside;
-}
-
-function getHaversineDistance(lat1, lon1, lat2, lon2) {
-    var R = 6371; 
-    var dLat = (lat2 - lat1) * Math.PI / 180;
-    var dLon = (lon2 - lon1) * Math.PI / 180;
-    var a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
-    var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-    return R * c; 
 }
 
 // ==========================================
@@ -1212,8 +1405,7 @@ function switchLiffWeighMode(mode) {
 }
 
 function loadLiffPendingWeigh() {
-    const driverSelect = document.getElementById('driver');
-    const driver = driverSelect ? (driverSelect.value === 'custom' ? document.getElementById('driver-custom').value.trim() : driverSelect.value) : "";
+    const driver = getCurrentActiveDriver();
     const container = document.getElementById('liff-weigh-cards');
 
     if (!driver) {
@@ -1285,7 +1477,6 @@ function selectLiffWeighCard(id) {
     const targetField  = String(clickedItem.fieldId || '').trim().toUpperCase();
     const targetDriver = String(clickedItem.driver || '').trim().toUpperCase();
 
-    // 嚴禁不同地號混選
     if (liffSelectedIds.length > 0) {
         const firstSelected = currentList.find(item => String(item.id) === liffSelectedIds[0]);
         const selectedField = firstSelected ? String(firstSelected.fieldId || '').trim().toUpperCase() : '';
@@ -1360,8 +1551,7 @@ function selectLiffWeighCard(id) {
 }
 
 function submitLiffLinkedWeigh() {
-    const driverSelect = document.getElementById('driver');
-    const driver = driverSelect.value === 'custom' ? document.getElementById('driver-custom').value.trim() : driverSelect.value;
+    const driver = getCurrentActiveDriver();
     const plateSelect  = document.getElementById('plate');
     const plate  = plateSelect.value === 'custom' ? document.getElementById('plate-custom').value.trim().toUpperCase() : plateSelect.value;
     const weight = parseFloat(document.getElementById('liff-weigh-weight-val').value);
