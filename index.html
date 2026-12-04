@@ -480,10 +480,13 @@
       </div>
 
       <label>📅 採收日期 <span>(Ngày thu hoạch)</span></label>
-      <input type="date" id="vh-date" style="padding-right: 15px;">
+      <input type="date" id="vh-date" onchange="loadLiffScheduledFields()" style="padding-right: 15px;">
 
-      <label>📍 採收地號 <span>(Mã khu đất / VD: A001)</span></label>
-      <input type="text" id="vh-field-id" placeholder="例如：A001"
+      <label>📍 採收地號 <span>(Mã khu đất / 預排清單)</span></label>
+      <select id="vh-field-select" onchange="onVhFieldSelectChange()">
+          <option value="" disabled selected>⏳ 正在載入今日預排地號...</option>
+      </select>
+      <input type="text" id="vh-field-id" class="custom-input" placeholder="輸入地號（例如：A001）"
              oninput="this.value = this.value.replace(/[\uff01-\uff5e]/g, ch => String.fromCharCode(ch.charCodeAt(0)-0xfee0)).replace(/\s+/g, '').toUpperCase();"
              style="font-weight: 800; letter-spacing: 1px;">
 
@@ -1032,6 +1035,7 @@ function initLiffHarvestTab() {
 
     loadLiffWorkerList();
     loadLiffTodayPrints();
+    loadLiffScheduledFields();
 }
 
 function loadLiffWorkerList() {
@@ -1112,6 +1116,7 @@ function resetVhFormToCreate() {
     document.getElementById('vh-unit').selectedIndex = 0;
     document.querySelectorAll('.vh-item-btn').forEach(b => b.classList.remove('selected'));
     switchVhItemTab('tab-bag');
+  loadLiffScheduledFields();
 }
 
 function submitLiffHarvestPrint() {
@@ -1299,7 +1304,7 @@ function editLiffHarvest(harvestId) {
     subBtn.innerHTML = `<span class="btn-text-main">✏️ 確認修改並重新印標</span><span class="btn-text-sub">Cập nhật & In lại tem</span>`;
 
     if (matched.date) document.getElementById('vh-date').value = matched.date;
-    document.getElementById('vh-field-id').value = matched.fieldId;
+    loadLiffScheduledFields(matched.fieldId);
     document.getElementById('vh-count').value = matched.count;
 
     const rxSelect = document.getElementById('vh-receiver');
@@ -1770,6 +1775,63 @@ function submitLiffLinkedWeigh() {
         document.getElementById('loading-mask').style.display = 'none';
         alert("⚠️ 連線失敗，請檢查網路");
     });
+}
+
+  function loadLiffScheduledFields(presetFieldId = "") {
+    const dateVal = document.getElementById('vh-date').value || new Date().toISOString().split('T')[0];
+    const sel = document.getElementById('vh-field-select');
+    const customInput = document.getElementById('vh-field-id');
+    if (!sel) return;
+
+    sel.innerHTML = `<option value="" disabled selected>⏳ 正在讀取 ${dateVal} 預排地號...</option>`;
+
+    fetch(`${HARVEST_GAS_URL}?op=scheduled_fields&date=${encodeURIComponent(dateVal)}`)
+        .then(res => res.json())
+        .then(json => {
+            const list = (json && json.success && Array.isArray(json.data)) ? json.data : [];
+            let html = `<option value="" disabled ${!presetFieldId ? 'selected' : ''}>-- 請選擇今日預排採收地號 (${list.length}筆) --</option>`;
+            list.forEach(item => {
+                html += `<option value="${item.fieldId}">📍 ${item.label}</option>`;
+            });
+            html += `<option value="CUSTOM">✏️ 手動輸入其他地號...</option>`;
+            sel.innerHTML = html;
+
+            if (presetFieldId) {
+                const cleanPreset = String(presetFieldId).trim().toUpperCase();
+                if (list.some(item => item.fieldId === cleanPreset)) {
+                    sel.value = cleanPreset;
+                    customInput.style.display = "none";
+                    customInput.value = cleanPreset;
+                } else {
+                    sel.value = "CUSTOM";
+                    customInput.style.display = "block";
+                    customInput.value = cleanPreset;
+                }
+            } else {
+                customInput.style.display = "none";
+                customInput.value = "";
+            }
+        })
+        .catch(() => {
+            sel.innerHTML = `<option value="CUSTOM" selected>✏️ 預排清單載入失敗，請直接輸入地號</option>`;
+            customInput.style.display = "block";
+            if (presetFieldId) customInput.value = presetFieldId;
+        });
+}
+
+function onVhFieldSelectChange() {
+    const sel = document.getElementById('vh-field-select');
+    const customInput = document.getElementById('vh-field-id');
+    if (!sel || !customInput) return;
+
+    if (sel.value === "CUSTOM") {
+        customInput.style.display = "block";
+        customInput.value = "";
+        customInput.focus();
+    } else {
+        customInput.style.display = "none";
+        customInput.value = sel.value; // 直接把純地號（如 A001）寫入 vh-field-id，原本送出邏輯完全不用改！
+    }
 }
 </script>
 </body>
