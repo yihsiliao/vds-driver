@@ -613,7 +613,7 @@
       <h3 style="color: #0d6efd;">⚖️過磅紀錄 (連動印標)⚖️</h3>
       <span class="sub-title">Ghi chép cân xe (Liên kết phiếu in)</span>
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
           <button type="button" id="btn-liff-mode-gross" onclick="switchLiffWeighMode('GROSS')"
                   style="height: 55px !important; border-radius: 12px; border: 2px solid #0d6efd; background: #e3f2fd; color: #0a58ca; font-weight: 800; font-size: 16px; box-shadow: none;">
               🚛 1. 進廠過總重
@@ -621,6 +621,18 @@
           <button type="button" id="btn-liff-mode-tare" onclick="switchLiffWeighMode('TARE')"
                   style="height: 55px !important; border-radius: 12px; border: 2px solid var(--border-color); background: var(--input-bg); color: var(--sub-text); font-weight: 800; font-size: 16px; box-shadow: none;">
               🏁 2. 出廠過空重
+          </button>
+      </div>
+
+      <!-- 🌟 新增：我的車次 / 其他人車次 獨立分層切換 -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+          <button type="button" id="btn-weigh-owner-mine" onclick="switchLiffWeighOwner('MINE')"
+                  style="height: 42px !important; border-radius: 10px; border: 2px solid #0d6efd; background: #e3f2fd; color: #0a58ca; font-weight: 800; font-size: 14px; box-shadow: none; flex-direction: row;">
+              👤 我的車次 (<span id="weigh-count-mine">0</span>)
+          </button>
+          <button type="button" id="btn-weigh-owner-others" onclick="switchLiffWeighOwner('OTHERS')"
+                  style="height: 42px !important; border-radius: 10px; border: 2px solid var(--border-color); background: var(--input-bg); color: var(--sub-text); font-weight: 800; font-size: 14px; box-shadow: none; flex-direction: row;">
+              👥 其他人車次 (<span id="weigh-count-others">0</span>)
           </button>
       </div>
 
@@ -1490,8 +1502,29 @@ function doDriverAutoLocate(selectElement, originalValue) {
 // ★ 連動已印標紀錄之過磅系統 ★
 // ==========================================
 let liffWeighMode = "GROSS";
+let liffWeighOwnerTab = "MINE"; // 'MINE' 或 'OTHERS'
 let liffPendingList = [];
 let liffSelectedIds = [];
+
+function switchLiffWeighOwner(ownerTab) {
+    liffWeighOwnerTab = ownerTab;
+    liffSelectedIds = [];
+    document.getElementById('liff-weigh-input-zone').style.display = 'none';
+    document.getElementById('liff-weigh-weight-val').value = '';
+    document.getElementById('btn-liff-weigh-submit').disabled = true;
+
+    const btnMine   = document.getElementById('btn-weigh-owner-mine');
+    const btnOthers = document.getElementById('btn-weigh-owner-others');
+
+    if (ownerTab === 'MINE') {
+        btnMine.style.background   = '#e3f2fd'; btnMine.style.color   = '#0a58ca'; btnMine.style.borderColor   = '#0d6efd';
+        btnOthers.style.background = 'var(--input-bg)'; btnOthers.style.color = 'var(--sub-text)'; btnOthers.style.borderColor = 'var(--border-color)';
+    } else {
+        btnOthers.style.background = '#e3f2fd'; btnOthers.style.color = '#0a58ca'; btnOthers.style.borderColor = '#0d6efd';
+        btnMine.style.background   = 'var(--input-bg)'; btnMine.style.color   = 'var(--sub-text)'; btnMine.style.borderColor = 'var(--border-color)';
+    }
+    renderLiffWeighCards();
+}
 
 function switchLiffWeighMode(mode) {
     liffWeighMode = mode;
@@ -1520,17 +1553,13 @@ function loadLiffPendingWeigh() {
     const driver = getCurrentActiveDriver();
     const container = document.getElementById('liff-weigh-cards');
 
-    if (!driver) {
-        container.innerHTML = `<div style="text-align:center; color:#d32f2f; padding:20px; font-weight:bold;">⚠️ 請先在「司機打卡」分頁選擇司機姓名！</div>`;
-        return;
-    }
-
     liffSelectedIds = [];
     document.getElementById('liff-weigh-input-zone').style.display = 'none';
     document.getElementById('btn-liff-weigh-submit').disabled = true;
-    container.innerHTML = `<div style="text-align:center; color:#0d6efd; padding:20px; font-weight:bold;">⏳ 正在讀取【${driver}】的已印標單據...</div>`;
+    container.innerHTML = `<div style="text-align:center; color:#0d6efd; padding:20px; font-weight:bold;">⏳ 正在讀取全部待過磅單據...</div>`;
 
-    fetch(`${HARVEST_GAS_URL}?op=pending_weigh&driver=${encodeURIComponent(driver)}`)
+    // 帶入 role=管理層 取得所有待過磅車次，再於前端分「我的車次」與「其他人車次」
+    fetch(`${HARVEST_GAS_URL}?op=pending_weigh&driver=${encodeURIComponent(driver)}&role=${encodeURIComponent('管理層')}`)
         .then(res => res.json())
         .then(json => {
             if (json && json.success) {
@@ -1545,24 +1574,46 @@ function loadLiffPendingWeigh() {
         });
 }
 
+function getCurrentStageWeighList() {
+    const stageList = liffPendingList.filter(item =>
+        liffWeighMode === 'GROSS' ? item.status === '待過磅' : item.status === '已過總重'
+    );
+    const me = String(getCurrentActiveDriver() || '').trim().toUpperCase();
+    const isMine = (item) => me && String(item.driver || '').trim().toUpperCase() === me;
+
+    const mineList   = stageList.filter(isMine);
+    const othersList = stageList.filter(item => !isMine(item));
+
+    const countMineEl   = document.getElementById('weigh-count-mine');
+    const countOthersEl = document.getElementById('weigh-count-others');
+    if (countMineEl)   countMineEl.innerText   = mineList.length;
+    if (countOthersEl) countOthersEl.innerText = othersList.length;
+
+    return (liffWeighOwnerTab === 'MINE') ? mineList : othersList;
+}
+
 function renderLiffWeighCards() {
     const container = document.getElementById('liff-weigh-cards');
-    const filtered = liffPendingList.filter(item => liffWeighMode === 'GROSS' ? item.status === '待過磅' : item.status === '已過總重');
+    const filtered = getCurrentStageWeighList();
 
     if (filtered.length === 0) {
-        container.innerHTML = `<div style="text-align:center; color:var(--sub-text); padding:20px; font-size:14px;">🚚 目前沒有需要辦理此階段的已印標單據</div>`;
+        const msg = (liffWeighOwnerTab === 'MINE')
+            ? '🚚 目前沒有您個人的待辦車次（可切換「其他人車次」查看）'
+            : '🚚 目前沒有其他人的待辦車次';
+        container.innerHTML = `<div style="text-align:center; color:var(--sub-text); padding:20px; font-size:14px;">${msg}</div>`;
         return;
     }
 
     const fieldCountMap = {};
     filtered.forEach(item => {
-        const fKey = String(item.fieldId || '').trim().toUpperCase();
-        fieldCountMap[fKey] = (fieldCountMap[fKey] || 0) + 1;
+        const key = `${String(item.fieldId || '').trim().toUpperCase()}_${String(item.driver || '').trim().toUpperCase()}`;
+        fieldCountMap[key] = (fieldCountMap[key] || 0) + 1;
     });
 
     container.innerHTML = filtered.map(item => {
         const fKey = String(item.fieldId || '').trim().toUpperCase();
-        const sameCount = fieldCountMap[fKey] || 1;
+        const groupKey = `${fKey}_${String(item.driver || '').trim().toUpperCase()}`;
+        const sameCount = fieldCountMap[groupKey] || 1;
         const badge = sameCount > 1 ? `<span style="background:#fff3e0; color:#e65100; font-size:11px; padding:2px 6px; border-radius:4px; margin-left:4px;">同地號共${sameCount}筆</span>` : '';
 
         return `
@@ -1572,7 +1623,8 @@ function renderLiffWeighCards() {
                     <span style="color:#0d6efd; font-family:monospace; font-size:13px;">#${String(item.id).slice(-4)}</span>
                 </div>
                 <div style="font-size:13px; color:var(--sub-text); margin-top:6px;">
-                    日期：${item.date} ｜ 數量：<b>${item.count}</b> ${item.unit}
+                    🚚 司機：<b style="color:var(--text-color);">${item.driver || '未指定'}</b> ｜ 日期：${item.date}<br>
+                    數量：<b>${item.count}</b> ${item.unit}
                     ${item.gross ? `<br><span style="color:#198754; font-weight:bold;">✅ 已進廠總重：${item.gross} KG</span>` : ''}
                 </div>
             </div>
@@ -1582,7 +1634,7 @@ function renderLiffWeighCards() {
 
 function selectLiffWeighCard(id) {
     const strId = String(id);
-    const currentList = liffPendingList.filter(item => liffWeighMode === 'GROSS' ? item.status === '待過磅' : item.status === '已過總重');
+    const currentList = getCurrentStageWeighList();
     const clickedItem = currentList.find(item => String(item.id) === strId);
     if (!clickedItem) return;
 
@@ -1635,9 +1687,10 @@ function selectLiffWeighCard(id) {
     if (hasSel) {
         const selItems  = currentList.filter(item => liffSelectedIds.includes(String(item.id)));
         const totalBags = selItems.reduce((sum, item) => sum + (parseFloat(item.count) || 0), 0);
+        const cardDriver = selItems[0].driver || getCurrentActiveDriver();
 
         document.getElementById('liff-weigh-selected-summary').innerHTML =
-            `📍 已鎖定地號：<b>${targetField}</b>（共 <b>${selItems.length}</b> 筆 / 合計 <b>${totalBags}</b> 包）`;
+            `📍 地號：<b>${targetField}</b>（司機：<b>${cardDriver}</b>｜共 <b>${selItems.length}</b> 筆 / <b>${totalBags}</b> 包）`;
         document.getElementById('liff-weigh-weight-label').innerText =
             liffWeighMode === 'GROSS' ? '⚖️ 請輸入【卡車 ＋ 太空包】總重 (KG)：' : '⚖️ 請輸入卸貨後【純空車】重量 (KG)：';
 
@@ -1663,22 +1716,23 @@ function selectLiffWeighCard(id) {
 }
 
 function submitLiffLinkedWeigh() {
-    const driver = getCurrentActiveDriver();
+    const activeOperator = getCurrentActiveDriver();
     const plateSelect  = document.getElementById('plate');
     const plate  = plateSelect.value === 'custom' ? document.getElementById('plate-custom').value.trim().toUpperCase() : plateSelect.value;
     const weight = parseFloat(document.getElementById('liff-weigh-weight-val').value);
 
-    if (!driver) return alert("❌ 請先在【司機打卡】確認司機姓名！");
+    if (!activeOperator) return alert("❌ 請先在【司機打卡】確認操作人姓名！");
     if (liffSelectedIds.length === 0) return alert("❌ 請先點選要過磅的單據卡片！");
     if (!weight || weight <= 0) return alert("❌ 請輸入正確的公斤數重量！");
 
-    const selItems  = liffPendingList.filter(item => liffSelectedIds.includes(String(item.id)));
-    const fieldId   = String(selItems[0].fieldId || '').trim().toUpperCase();
-    const totalBags = selItems.reduce((sum, item) => sum + (parseFloat(item.count) || 0), 0);
-    const grossVal  = liffWeighMode === 'TARE' ? (parseFloat(selItems[0].gross) || 0) : weight;
+    const selItems   = liffPendingList.filter(item => liffSelectedIds.includes(String(item.id)));
+    const fieldId    = String(selItems[0].fieldId || '').trim().toUpperCase();
+    const cardDriver = selItems[0].driver || activeOperator; // 保留原單據司機（代為過磅時也能正確對應）
+    const totalBags  = selItems.reduce((sum, item) => sum + (parseFloat(item.count) || 0), 0);
+    const grossVal   = liffWeighMode === 'TARE' ? (parseFloat(selItems[0].gross) || 0) : weight;
 
     const stageLabel = liffWeighMode === 'GROSS' ? '進廠過總重' : '出廠過空重';
-    if (!confirm(`確認送出【${stageLabel}】？\n\n地號：${fieldId}（共 ${selItems.length} 筆 / ${totalBags} 包）\n重量：${weight} KG`)) return;
+    if (!confirm(`確認送出【${stageLabel}】？\n\n地號：${fieldId}（司機：${cardDriver}）\n共 ${selItems.length} 筆 / ${totalBags} 包\n重量：${weight} KG`)) return;
 
     document.getElementById('loading-mask').style.display = 'flex';
     document.getElementById('loading-text').innerText = "正在同步過磅資料...";
@@ -1689,7 +1743,7 @@ function submitLiffLinkedWeigh() {
         harvestIds: [...liffSelectedIds],
         weight: weight,
         gross: grossVal,
-        driver: driver,
+        driver: cardDriver,
         plate: plate,
         fieldId: fieldId,
         totalBags: totalBags,
@@ -1710,7 +1764,7 @@ function submitLiffLinkedWeigh() {
                 const niceDate = dateStr.replace(/-/g, '/').substring(5);
                 const netKg = data.netWeight || (grossVal - weight);
                 const avgKg = totalBags > 0 ? (netKg / totalBags).toFixed(1) : '0';
-                const msg = `⚖️ 【 過磅作業回報 】\n════════════\n📅 ${niceDate} ｜ 🧑‍🌾 ${driver}${plate ? ' [' + plate + ']' : ''}\n┈┈┈┈┈┈┈┈┈┈┈┈\n📍 農地：${fieldId}\n🚚 重車：${grossVal} KG\n🏁 空車：${weight} KG\n📉 淨重：${netKg} KG\n📦 載具：${totalBags} 太空包\n⚖️ 每粒均重：${avgKg} KG\n════════════\n\u200B`;
+                const msg = `⚖️ 【 過磅作業回報 】\n════════════\n📅 ${niceDate} ｜ 🧑‍🌾 ${cardDriver}${plate ? ' [' + plate + ']' : ''}\n┈┈┈┈┈┈┈┈┈┈┈┈\n📍 農地：${fieldId}\n🚚 重車：${grossVal} KG\n🏁 空車：${weight} KG\n📉 淨重：${netKg} KG\n📦 載具：${totalBags} 太空包\n⚖️ 每粒均重：${avgKg} KG\n════════════\n\u200B`;
                 liff.sendMessages([{ type: 'text', text: msg }]).catch(err => console.error(err));
             }
             showToast(`✅ ${stageLabel}登記成功！`);
