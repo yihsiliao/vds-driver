@@ -19,17 +19,35 @@
         --input-bg: #ffffff; --label-color: #000000; --sub-text: #000000; --divider: #000000;
     }
 
-    body { background-color: var(--bg-color); padding: 15px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text-color); min-height: 100vh; display: flex; flex-direction: column; box-sizing: border-box; margin: 0; transition: background-color 0.3s, color 0.3s; }
+    body { background-color: var(--bg-color); padding: 15px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text-color); min-height: 100vh; display: flex; flex-direction: column; box-sizing: border-box; margin: 0; top: 0px !important; transition: background-color 0.3s, color 0.3s; }
     .card { background: var(--card-bg); padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); width: 100%; max-width: 480px; margin: 0 auto; box-sizing: border-box; border: 1px solid var(--border-color); transition: background-color 0.3s, border-color 0.3s; }
     
+    /* 🌐 Google 整頁翻譯防跑版與手機介面美化 */
+    .goog-te-banner-frame.skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
+    .goog-logo-link, .goog-te-gadget span { display: none !important; }
+    .goog-te-gadget { color: transparent !important; font-size: 0px !important; margin: 0 !important; }
+    #google_translate_element select {
+        width: auto !important;
+        height: 40px !important;
+        padding: 0 10px !important;
+        border-radius: 8px !important;
+        border: 1.5px solid #14442A !important;
+        font-weight: 800 !important;
+        color: var(--text-color) !important;
+        background-color: var(--input-bg) !important;
+        font-size: 14px !important;
+        appearance: auto !important;
+    }
+
     h3 { color: #198754; text-align: center; margin: 0 0 5px 0; font-weight: 800; font-size: 24px; }
     .title-harvest { color: #14442A; }
     .sub-title { font-size: 14px; color: var(--sub-text); font-weight: 400; text-align: center; display: block; margin-bottom: 20px; }
     label { display: block; font-weight: 700; margin-top: 15px; margin-bottom: 6px; font-size: 16px; color: var(--label-color); transition: color 0.3s; }
     label span { font-weight: 400; color: var(--sub-text); font-size: 13px; margin-left: 5px; }
     
-    .theme-toggle-area { display: flex; justify-content: flex-end; margin-bottom: -10px; }
-    .btn-theme { width: 50px; height: 40px !important; background: #6c757d; border-radius: 8px; font-size: 20px; border: none; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .top-bar-area { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .lang-box { display: flex; align-items: center; gap: 6px; }
+    .btn-theme { flex: 0 0 auto !important; width: 46px !important; height: 40px !important; background: #6c757d; border-radius: 8px; font-size: 18px; border: none; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
 
     .tab-container { display: flex; gap: 5px; background: var(--divider); padding: 5px; border-radius: 12px; margin-top: 10px; margin-bottom: 20px; }
     .tab-btn { flex: 1; height: 50px !important; border-radius: 8px; background: transparent; color: var(--sub-text); font-weight: bold; font-size: 16px; border: none; box-shadow: none; transition: 0.2s; cursor: pointer; }
@@ -241,7 +259,12 @@
 </div>
 
 <div class="card" id="main-card">
-  <div class="theme-toggle-area">
+  <!-- 🌐 頂部工具列：多語系整頁翻譯（繁體中文 / 越南文 / 印尼文） ＋ 顯示模式切換 -->
+  <div class="top-bar-area">
+      <div class="lang-box">
+          <span style="font-size: 18px;">🌐</span>
+          <div id="google_translate_element"></div>
+      </div>
       <button class="btn-theme" id="themeBtn" onclick="cycleTheme()" title="切換顯示模式">🌓</button>
   </div>
 
@@ -266,7 +289,7 @@
       <span class="sub-title">Hệ thống chấm công tài xế</span>
       
       <label>👨🏼‍🌾 司機姓名 <span>(Tên tài xế)</span></label>
-      <select id="driver" onchange="checkCustomInput('driver')">
+      <select id="driver" class="notranslate" onchange="checkCustomInput('driver')">
         <option value="" disabled selected>載入中... (Đang tải...)</option>
         <option value="劉文生">劉文生 (A Sanh)</option>
         <option value="阮謝練">阮謝練 (Ta Luyện)</option>
@@ -278,10 +301,10 @@
         <option value="測試">測試 (Test)</option>
         <option value="custom">✏️ 自行輸入 (Nhập tay...)</option>
       </select>
-      <input type="text" id="driver-custom" class="custom-input" placeholder="輸入姓名 (Nhập tên)">
+      <input type="text" id="driver-custom" class="custom-input notranslate" placeholder="輸入姓名 (Nhập tên)">
 
       <label>🚛 車牌號碼 <span>(Biển số xe)</span></label>
-      <select id="plate" onchange="checkCustomInput('plate')">
+      <select id="plate" class="notranslate" onchange="checkCustomInput('plate')">
         <option value="" disabled selected>請選擇車牌... (Chọn biển số)</option>
         <optgroup label="公司車輛 (Xe công ty)">
             <option value="027-TN">027-TN</option>
@@ -296,7 +319,7 @@
         </optgroup>
         <option value="custom">✏️ 自行輸入 (Nhập tay...)</option>
       </select>
-      <input type="text" id="plate-custom" class="custom-input" placeholder="輸入車牌 (Nhập biển số)">
+      <input type="text" id="plate-custom" class="custom-input notranslate" placeholder="輸入車牌 (Nhập biển số)">
 
       <label>🔢 趟次 <span>(Số chuyến)</span></label>
       <select id="trip">
@@ -483,30 +506,30 @@
       <input type="date" id="vh-date" onchange="loadLiffScheduledFields()" style="padding-right: 15px;">
 
       <label>📍 採收地號 <span>(Mã khu đất / 預排清單)</span></label>
-      <select id="vh-field-select" onchange="onVhFieldSelectChange()">
+      <select id="vh-field-select" class="notranslate" onchange="onVhFieldSelectChange()">
           <option value="" disabled selected>⏳ 正在載入今日預排地號...</option>
       </select>
-      <input type="text" id="vh-field-id" class="custom-input" placeholder="輸入地號（例如：A001）"
+      <input type="text" id="vh-field-id" class="custom-input notranslate" placeholder="輸入地號（例如：A001）"
              oninput="this.value = this.value.replace(/[\uff01-\uff5e]/g, ch => String.fromCharCode(ch.charCodeAt(0)-0xfee0)).replace(/\s+/g, '').toUpperCase();"
              style="font-weight: 800; letter-spacing: 1px;">
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
           <div>
               <label>🚚 運送司機 <span>(Tài xế)</span></label>
-              <select id="vh-driver">
+              <select id="vh-driver" class="notranslate">
                   <option value="">載入中...</option>
               </select>
           </div>
           <div>
               <label>👷 現場集貨員 <span>(Nhân viên)</span></label>
-              <select id="vh-collector">
+              <select id="vh-collector" class="notranslate">
                   <option value="">載入中...</option>
               </select>
           </div>
       </div>
 
       <label>🧑‍💼 收貨人 <span>(Nơi nhận hàng)</span></label>
-      <select id="vh-receiver"></select>
+      <select id="vh-receiver" class="notranslate"></select>
 
       <label>🌱 採收品項規格 <span style="color: #dc3545;">*</span></label>
       <input type="hidden" id="vh-selected-item" value="">
@@ -691,8 +714,20 @@
       </div>
   </div>
 
-  <div id="status">系統就緒 v73.0 (印標＋過磅全連動版)</div>
+  <div id="status" class="notranslate">系統就緒 v73.0 (印標＋過磅全連動版)</div>
 </div>
+
+<!-- 🌐 Google 網站翻譯初始化腳本（繁體中文原文 -> 越南文 vi / 印尼文 id） -->
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'zh-TW',
+      includedLanguages: 'zh-TW,vi,id',
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <script>
 // ==========================================
@@ -899,7 +934,6 @@ function updateDriverSelect(lineName) {
     var savedDriver = localStorage.getItem('vds_driver'); 
     var matchedValue = "";
 
-    // 1. 第一優先：讀取本機上次記住的司機姓名
     if (savedDriver) {
         for (var i = 0; i < driverSelect.options.length; i++) {
             if (driverSelect.options[i].value === savedDriver) {
@@ -909,7 +943,6 @@ function updateDriverSelect(lineName) {
         }
     }
 
-    // 2. 第二優先：若無本機紀錄，用 LINE 顯示名稱智慧比對現有選單
     if (!matchedValue && cleanLineName) {
         for (var j = 0; j < driverSelect.options.length; j++) {
             var optVal = driverSelect.options[j].value;
@@ -921,7 +954,6 @@ function updateDriverSelect(lineName) {
         }
     }
 
-    // 3. 第三優先：若名單裡沒有此人，直接將 LINE 顯示名稱動態加入選單並自動選取
     if (!matchedValue && cleanLineName) {
         var newOpt = document.createElement('option');
         newOpt.value = cleanLineName;
@@ -935,7 +967,6 @@ function updateDriverSelect(lineName) {
         matchedValue = cleanLineName;
     }
 
-    // 4. 套用選取結果並同步更新狀態列與印標頁籤的人員預設值
     if (matchedValue) {
         driverSelect.value = matchedValue;
         localStorage.setItem('vds_driver', matchedValue);
@@ -1037,7 +1068,7 @@ let liffHarvestMode = "CREATE";
 let liffEditingHarvestId = "";
 let liffWorkerListCache = [];
 let liffTodayPrintsCache = [];
-let liffPrintOwnerTab = "MINE"; // 'MINE' 或 'OTHERS'
+let liffPrintOwnerTab = "MINE";
 
 function initLiffHarvestTab() {
     const dateInput = document.getElementById('vh-date');
@@ -1189,7 +1220,6 @@ function submitLiffHarvestPrint() {
     if (!itemType) return alert("❌ 請選擇採收品項規格！");
     if (!count || parseFloat(count) <= 0) return alert("❌ 請輸入正確的採收數量！");
 
-    // 🌟 太空包規格防呆：若選取「太空包」分類，包裝單位只能是「太空包」或「太空包(田間秤重)」
     const selectedBtn = document.querySelector('.vh-item-btn.selected');
     const isBagCategory = selectedBtn && selectedBtn.parentElement && selectedBtn.parentElement.id === 'tab-bag';
     const isBagUnit = (unit === "太空包" || unit === "太空包(田間秤重)");
@@ -1197,7 +1227,6 @@ function submitLiffHarvestPrint() {
         return alert("❌ 採收品項規格為「太空包」分類時，包裝單位只能選擇「太空包」或「太空包(田間秤重)」！");
     }
 
-    // 🌟 若選取「太空包(田間秤重)」，必須輸入單粒公斤數
     let weightNote = "";
     if (unit === "太空包(田間秤重)") {
         const wNum = parseFloat(singleBagWeight);
@@ -1329,21 +1358,21 @@ function renderLiffTodayPrints(records) {
     }
 
     container.innerHTML = targetList.map(r => {
-        const canEdit = (r.status === '待過磅' || r.status === '免過磅結案');
-        const statusColor = r.status === '免過磅結案' ? '#198754' : '#0d6efd';
-        const personTag = r.driver ? `<span style="font-size:11px; background:#f0f0f0; color:#333; padding:2px 6px; border-radius:4px;">🚚 ${r.driver}</span>` : '';
+        const canEdit = (r.status === '待過磅' || r.status === '免過磅結案' || r.status === '已過磅');
+        const statusColor = (r.status === '免過磅結案' || r.status === '已過磅') ? '#198754' : '#0d6efd';
+        const personTag = r.driver ? `<span class="notranslate" style="font-size:11px; background:#f0f0f0; color:#333; padding:2px 6px; border-radius:4px;">🚚 ${r.driver}</span>` : '';
         return `
             <div class="print-record-card">
                 <div style="flex: 1; min-width: 0;">
                     <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 5px;">
-                        <span style="font-weight: 900; font-size: 16px; color: #14442A;">📍 ${r.fieldId}</span>
+                        <span class="notranslate" style="font-weight: 900; font-size: 16px; color: #14442A;">📍 ${r.fieldId}</span>
                         <span style="font-size: 12px; background: #e8f5e9; color: #14442A; padding: 2px 6px; border-radius: 5px; font-weight: bold;">${r.item}</span>
                         ${personTag}
                     </div>
                     <div style="font-size: 13px; color: var(--sub-text); margin-top: 4px;">
                         數量：<b>${r.count}</b> ${r.unit} ｜ <b style="color: ${statusColor};">${r.status}</b>
                     </div>
-                    <div style="font-size: 11px; color: var(--sub-text); font-family: monospace; margin-top: 2px;">${r.id}</div>
+                    <div class="notranslate" style="font-size: 11px; color: var(--sub-text); font-family: monospace; margin-top: 2px;">${r.id}</div>
                 </div>
                 <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; flex-shrink: 0;">
                     <button type="button" onclick="reprintLiffHarvest('${r.id}', '${r.unit}', ${r.count})" class="mini-action-btn" style="background: #14442A;">
@@ -1413,7 +1442,18 @@ function editLiffHarvest(harvestId) {
     }
 
     const unitSelect = document.getElementById('vh-unit');
-    if (matched.unit && unitSelect) unitSelect.value = matched.unit;
+    if (matched.unit && unitSelect) {
+        unitSelect.value = matched.unit;
+        if (typeof onVhUnitChange === 'function') onVhUnitChange();
+        if (matched.unit === "太空包(田間秤重)") {
+            const wInput = document.getElementById('vh-single-bag-weight');
+            const deducedSingle = matched.singleBagWeight || (matched.netWeight && matched.count ? (matched.netWeight / matched.count) : "");
+            if (wInput && deducedSingle) {
+                wInput.value = deducedSingle;
+                updateFieldBagTotalWeight();
+            }
+        }
+    }
 
     document.getElementById('form-harvest').scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -1454,7 +1494,7 @@ function deleteLiffHarvest(harvestId) {
 function reprintLiffHarvest(harvestId, unit, count) {
     let targetSeq = null;
     const totalCount = parseInt(count, 10) || 1;
-    if (unit === "太空包" && totalCount > 1) {
+    if ((unit === "太空包" || unit === "太空包(田間秤重)") && totalCount > 1) {
         const input = prompt(
             `此單據共有 ${totalCount} 包太空包。\n• 直接按「確定」：補印全部 ${totalCount} 張\n• 輸入數字 (1 ~ ${totalCount})：僅補印該張序號貼紙`,
             ""
@@ -1575,7 +1615,7 @@ function doDriverAutoLocate(selectElement, originalValue) {
 // ★ 連動已印標紀錄之過磅系統 ★
 // ==========================================
 let liffWeighMode = "GROSS";
-let liffWeighOwnerTab = "MINE"; // 'MINE' 或 'OTHERS'
+let liffWeighOwnerTab = "MINE";
 let liffPendingList = [];
 let liffSelectedIds = [];
 
@@ -1691,11 +1731,11 @@ function renderLiffWeighCards() {
         return `
             <div class="liff-w-card" id="liff-w-card-${item.id}" data-field="${fKey}" onclick="selectLiffWeighCard('${item.id}')">
                 <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:16px;">
-                    <span>📍 地號：${item.fieldId} (${item.item})${badge}</span>
-                    <span style="color:#0d6efd; font-family:monospace; font-size:13px;">#${String(item.id).slice(-4)}</span>
+                    <span>📍 地號：<span class="notranslate">${item.fieldId}</span> (${item.item})${badge}</span>
+                    <span class="notranslate" style="color:#0d6efd; font-family:monospace; font-size:13px;">#${String(item.id).slice(-4)}</span>
                 </div>
                 <div style="font-size:13px; color:var(--sub-text); margin-top:6px;">
-                    🚚 司機：<b style="color:var(--text-color);">${item.driver || '未指定'}</b> ｜ 日期：${item.date}<br>
+                    🚚 司機：<b class="notranslate" style="color:var(--text-color);">${item.driver || '未指定'}</b> ｜ 日期：${item.date}<br>
                     數量：<b>${item.count}</b> ${item.unit}
                     ${item.gross ? `<br><span style="color:#198754; font-weight:bold;">✅ 已進廠總重：${item.gross} KG</span>` : ''}
                 </div>
@@ -1713,12 +1753,10 @@ function selectLiffWeighCard(id) {
     const targetField  = String(clickedItem.fieldId || '').trim().toUpperCase();
     const targetDriver = String(clickedItem.driver || '').trim().toUpperCase();
 
-    // 1. 若已勾選此張卡片，點擊則單獨取消勾選該筆
     const existingIdx = liffSelectedIds.indexOf(strId);
     if (existingIdx > -1) {
         liffSelectedIds.splice(existingIdx, 1);
     } else {
-        // 2. 若已有勾選其他卡片，檢查是否為「同地號 + 同司機」（出廠空重模式額外比對進廠總重是否一致）
         if (liffSelectedIds.length > 0) {
             const firstSelected  = currentList.find(item => String(item.id) === liffSelectedIds[0]);
             const selectedField  = firstSelected ? String(firstSelected.fieldId || '').trim().toUpperCase() : '';
@@ -1737,11 +1775,9 @@ function selectLiffWeighCard(id) {
                 return;
             }
         }
-        // 加入複選清單（不再自動全選同地號同司機）
         liffSelectedIds.push(strId);
     }
 
-    // 3. 更新卡片選取狀態與透明度（同地號同司機維持清晰可複選，其餘變淡提示）
     const hasSel = liffSelectedIds.length > 0;
     const activeFirst  = hasSel ? currentList.find(item => String(item.id) === liffSelectedIds[0]) : null;
     const activeField  = activeFirst ? String(activeFirst.fieldId || '').trim().toUpperCase() : '';
@@ -1767,7 +1803,6 @@ function selectLiffWeighCard(id) {
         }
     });
 
-    // 4. 更新下方輸入區與已複選筆數／合計包數
     const inputZone = document.getElementById('liff-weigh-input-zone');
     const submitBtn = document.getElementById('btn-liff-weigh-submit');
     const netBox    = document.getElementById('liff-weigh-live-net-box');
@@ -1778,7 +1813,7 @@ function selectLiffWeighCard(id) {
         const cardDriver = selItems[0].driver || getCurrentActiveDriver();
 
         document.getElementById('liff-weigh-selected-summary').innerHTML =
-            `📍 地號：<b>${targetField}</b>（司機：<b>${cardDriver}</b>｜已複選 <b>${selItems.length}</b> 筆 / <b>${totalBags}</b> 包）`;
+            `📍 地號：<b class="notranslate">${targetField}</b>（司機：<b class="notranslate">${cardDriver}</b>｜已複選 <b>${selItems.length}</b> 筆 / <b>${totalBags}</b> 包）`;
         document.getElementById('liff-weigh-weight-label').innerText =
             liffWeighMode === 'GROSS' ? '⚖️ 請輸入【卡車 ＋ 太空包】總重 (KG)：' : '⚖️ 請輸入卸貨後【純空車】重量 (KG)：';
 
@@ -1868,7 +1903,7 @@ function submitLiffLinkedWeigh() {
     });
 }
 
-  function loadLiffScheduledFields(presetFieldId = "") {
+function loadLiffScheduledFields(presetFieldId = "") {
     const dateVal = document.getElementById('vh-date').value || new Date().toISOString().split('T')[0];
     const sel = document.getElementById('vh-field-select');
     const customInput = document.getElementById('vh-field-id');
@@ -1921,11 +1956,11 @@ function onVhFieldSelectChange() {
         customInput.focus();
     } else {
         customInput.style.display = "none";
-        customInput.value = sel.value; // 直接把純地號（如 A001）寫入 vh-field-id，原本送出邏輯完全不用改！
+        customInput.value = sel.value;
     }
 }
 
-  /** 📦 包裝單位變更：決定是否展開「單粒太空包重量 (KG)」輸入框 */
+/** 📦 包裝單位變更：決定是否展開「單粒太空包重量 (KG)」輸入框 */
 function onVhUnitChange() {
   const unitSelect = document.getElementById('vh-unit');
   const weightZone = document.getElementById('vh-field-bag-weight-zone');
