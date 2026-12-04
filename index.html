@@ -1330,28 +1330,26 @@ function executeLiffReprint(harvestId, targetSeq) {
 let currentPrintHarvestId = "";
 let currentPrintTargetSeq = "";
 
-// 🖨️ 內嵌標籤列印預覽控制（相容 LINE 內建瀏覽器與外部瀏覽器）
-function openPrintPreviewModal(labelHtml, harvestId = "", targetSeq = "") {
-    if (harvestId) currentPrintHarvestId = harvestId;
-    currentPrintTargetSeq = (targetSeq !== null && targetSeq !== undefined) ? String(targetSeq) : "";
+let currentRawLabelHtml = "";
 
+function openPrintPreviewModal(labelHtml) {
+    currentRawLabelHtml = String(labelHtml || "");
     const modal = document.getElementById('print-preview-modal');
     const iframe = document.getElementById('print-preview-iframe');
-    const cleanHtml = String(labelHtml).replace(/window\.print\(\);/g, '');
+    const cleanHtml = currentRawLabelHtml.replace(/window\.print\(\);/g, '');
     iframe.srcdoc = cleanHtml;
     modal.style.display = 'flex';
 }
 
 function triggerIframePrint() {
-    // 🌟 若在 LINE 內建瀏覽器中，因 LINE WebView 封鎖 print()，直接以外部瀏覽器（Safari/Chrome）開啟列印頁
-    if (typeof liff !== 'undefined' && liff.isInClient() && currentPrintHarvestId) {
-        const seqParam = currentPrintTargetSeq ? `&seq=${encodeURIComponent(currentPrintTargetSeq)}` : "";
-        const printUrl = `${HARVEST_GAS_URL}?op=print_label&id=${encodeURIComponent(currentPrintHarvestId)}${seqParam}`;
-        liff.openWindow({ url: printUrl, external: true });
+    // 🌟 若在 LINE 內建瀏覽器中，直接把後端原始 labelHtml 透過 #html= 帶給同目錄的 print.html（0.1秒秒開，格式 100% 與後端一致）
+    if (typeof liff !== 'undefined' && liff.isInClient() && currentRawLabelHtml) {
+        const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1) + 'print.html';
+        const targetUrl = `${baseUrl}#html=${encodeURIComponent(currentRawLabelHtml)}`;
+        liff.openWindow({ url: targetUrl, external: true });
         return;
     }
 
-    // 一般瀏覽器直接呼叫列印
     const iframe = document.getElementById('print-preview-iframe');
     if (iframe && iframe.contentWindow) {
         iframe.contentWindow.focus();
