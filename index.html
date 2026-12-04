@@ -1093,7 +1093,13 @@ function selectVhItem(btn, itemName) {
     if (unitSelect) {
         if (parentTabId === 'tab-bag') {
             unitSelect.value = "太空包";
+            unitSelect.disabled = true;
+            unitSelect.style.opacity = "0.75";
+            unitSelect.style.cursor = "not-allowed";
         } else if (parentTabId === 'tab-box' || parentTabId === 'tab-color') {
+            unitSelect.disabled = false;
+            unitSelect.style.opacity = "1";
+            unitSelect.style.cursor = "pointer";
             unitSelect.value = String(itemName || '').includes('元氣') ? "元氣箱" : "VDS箱";
         }
     }
@@ -1113,10 +1119,18 @@ function resetVhFormToCreate() {
     document.getElementById('vh-field-id').value = "";
     document.getElementById('vh-selected-item').value = "";
     document.getElementById('vh-count').value = "";
-    document.getElementById('vh-unit').selectedIndex = 0;
+
+    const unitSelect = document.getElementById('vh-unit');
+    if (unitSelect) {
+        unitSelect.selectedIndex = 0;
+        unitSelect.disabled = false;
+        unitSelect.style.opacity = "1";
+        unitSelect.style.cursor = "pointer";
+    }
+
     document.querySelectorAll('.vh-item-btn').forEach(b => b.classList.remove('selected'));
     switchVhItemTab('tab-bag');
-  loadLiffScheduledFields();
+    loadLiffScheduledFields();
 }
 
 function submitLiffHarvestPrint() {
@@ -1134,6 +1148,13 @@ function submitLiffHarvestPrint() {
     if (!fieldId) return alert("❌ 請輸入採收地號！");
     if (!itemType) return alert("❌ 請選擇採收品項規格！");
     if (!count || parseFloat(count) <= 0) return alert("❌ 請輸入正確的採收數量！");
+
+    // 🌟 太空包規格防呆：若選取「太空包」分類，包裝單位強制只能是「太空包」
+    const selectedBtn = document.querySelector('.vh-item-btn.selected');
+    const isBagCategory = selectedBtn && selectedBtn.parentElement && selectedBtn.parentElement.id === 'tab-bag';
+    if (isBagCategory && unit !== "太空包") {
+        return alert("❌ 採收品項規格為「太空包」分類時，包裝單位只能選擇「太空包」！");
+    }
 
     const isEdit = (liffHarvestMode === "EDIT" && liffEditingHarvestId);
     const targetEditId = liffEditingHarvestId;
@@ -1638,56 +1659,72 @@ function selectLiffWeighCard(id) {
     const targetField  = String(clickedItem.fieldId || '').trim().toUpperCase();
     const targetDriver = String(clickedItem.driver || '').trim().toUpperCase();
 
-    if (liffSelectedIds.length > 0) {
-        const firstSelected = currentList.find(item => String(item.id) === liffSelectedIds[0]);
-        const selectedField = firstSelected ? String(firstSelected.fieldId || '').trim().toUpperCase() : '';
-        if (selectedField && selectedField !== targetField) {
-            alert(`⚠️ 不同地號產量需分開計算！\n請先完成【${selectedField}】過磅，或再次點擊【${selectedField}】取消勾選。`);
-            return;
-        }
-    }
-
-    if (liffSelectedIds.includes(strId)) {
-        liffSelectedIds = [];
+    // 1. 若已勾選此張卡片，點擊則單獨取消勾選該筆
+    const existingIdx = liffSelectedIds.indexOf(strId);
+    if (existingIdx > -1) {
+        liffSelectedIds.splice(existingIdx, 1);
     } else {
-        const matchedGroup = currentList.filter(item => {
-            const f = String(item.fieldId || '').trim().toUpperCase();
-            const d = String(item.driver || '').trim().toUpperCase();
-            if (f !== targetField || d !== targetDriver) return false;
-            if (liffWeighMode === 'TARE') return parseFloat(item.gross) === parseFloat(clickedItem.gross);
-            return true;
-        });
-        liffSelectedIds = matchedGroup.map(item => String(item.id));
-        if (matchedGroup.length > 1) {
-            const totalBags = matchedGroup.reduce((sum, item) => sum + (parseFloat(item.count) || 0), 0);
-            showToast(`✅ 已自動連動勾選【${targetField}】共 ${matchedGroup.length} 筆（合計 ${totalBags} 包）`);
+        // 2. 若已有勾選其他卡片，檢查是否為「同地號 + 同司機」（出廠空重模式額外比對進廠總重是否一致）
+        if (liffSelectedIds.length > 0) {
+            const firstSelected  = currentList.find(item => String(item.id) === liffSelectedIds[0]);
+            const selectedField  = firstSelected ? String(firstSelected.fieldId || '').trim().toUpperCase() : '';
+            const selectedDriver = firstSelected ? String(firstSelected.driver || '').trim().toUpperCase() : '';
+
+            if (selectedField && selectedField !== targetField) {
+                alert(`⚠️ 不同地號產量需分開計算！\n請先完成【${selectedField}】過磅，或取消勾選後再改選【${targetField}】。`);
+                return;
+            }
+            if (selectedDriver !== targetDriver) {
+                alert(`⚠️ 不同司機的車次需分開過磅！\n目前正在辦理【${firstSelected.driver || '未指定'}】的車次，請先完成或取消勾選。`);
+                return;
+            }
+            if (liffWeighMode === 'TARE' && firstSelected && parseFloat(firstSelected.gross) !== parseFloat(clickedItem.gross)) {
+                alert(`⚠️ 進廠總重不同（${firstSelected.gross} KG vs ${clickedItem.gross} KG），屬於不同車次，請分開登記空重！`);
+                return;
+            }
         }
+        // 加入複選清單（不再自動全選同地號同司機）
+        liffSelectedIds.push(strId);
     }
 
+    // 3. 更新卡片選取狀態與透明度（同地號同司機維持清晰可複選，其餘變淡提示）
     const hasSel = liffSelectedIds.length > 0;
-    document.querySelectorAll('.liff-w-card').forEach(card => {
-        const cid = card.id.replace('liff-w-card-', '');
-        const cfield = card.getAttribute('data-field');
+    const activeFirst  = hasSel ? currentList.find(item => String(item.id) === liffSelectedIds[0]) : null;
+    const activeField  = activeFirst ? String(activeFirst.fieldId || '').trim().toUpperCase() : '';
+    const activeDriver = activeFirst ? String(activeFirst.driver || '').trim().toUpperCase() : '';
+
+    currentList.forEach(item => {
+        const cid = String(item.id);
+        const card = document.getElementById(`liff-w-card-${cid}`);
+        if (!card) return;
+
+        const isSameGroup = (
+            String(item.fieldId || '').trim().toUpperCase() === activeField &&
+            String(item.driver || '').trim().toUpperCase() === activeDriver &&
+            (liffWeighMode !== 'TARE' || !activeFirst || parseFloat(item.gross) === parseFloat(activeFirst.gross))
+        );
+
         if (liffSelectedIds.includes(cid)) {
             card.classList.add('selected');
             card.style.opacity = '1';
         } else {
             card.classList.remove('selected');
-            card.style.opacity = (hasSel && cfield !== targetField) ? '0.45' : '1';
+            card.style.opacity = (hasSel && !isSameGroup) ? '0.45' : '1';
         }
     });
 
+    // 4. 更新下方輸入區與已複選筆數／合計包數
     const inputZone = document.getElementById('liff-weigh-input-zone');
     const submitBtn = document.getElementById('btn-liff-weigh-submit');
     const netBox    = document.getElementById('liff-weigh-live-net-box');
 
     if (hasSel) {
-        const selItems  = currentList.filter(item => liffSelectedIds.includes(String(item.id)));
-        const totalBags = selItems.reduce((sum, item) => sum + (parseFloat(item.count) || 0), 0);
+        const selItems   = currentList.filter(item => liffSelectedIds.includes(String(item.id)));
+        const totalBags  = selItems.reduce((sum, item) => sum + (parseFloat(item.count) || 0), 0);
         const cardDriver = selItems[0].driver || getCurrentActiveDriver();
 
         document.getElementById('liff-weigh-selected-summary').innerHTML =
-            `📍 地號：<b>${targetField}</b>（司機：<b>${cardDriver}</b>｜共 <b>${selItems.length}</b> 筆 / <b>${totalBags}</b> 包）`;
+            `📍 地號：<b>${targetField}</b>（司機：<b>${cardDriver}</b>｜已複選 <b>${selItems.length}</b> 筆 / <b>${totalBags}</b> 包）`;
         document.getElementById('liff-weigh-weight-label').innerText =
             liffWeighMode === 'GROSS' ? '⚖️ 請輸入【卡車 ＋ 太空包】總重 (KG)：' : '⚖️ 請輸入卸貨後【純空車】重量 (KG)：';
 
