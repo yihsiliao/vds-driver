@@ -1924,6 +1924,33 @@ function onVhFieldSelectChange() {
         customInput.value = sel.value; // 直接把純地號（如 A001）寫入 vh-field-id，原本送出邏輯完全不用改！
     }
 }
+
+  /** 📦 包裝單位變更：決定是否展開「單粒太空包重量 (KG)」輸入框 */
+function onVhUnitChange() {
+  const unitSelect = document.getElementById('vh-unit');
+  const weightZone = document.getElementById('vh-field-bag-weight-zone');
+  if (!unitSelect || !weightZone) return;
+
+  if (unitSelect.value === "太空包(田間秤重)") {
+    weightZone.style.display = "block";
+    updateFieldBagTotalWeight();
+  } else {
+    weightZone.style.display = "none";
+    const wInput = document.getElementById('vh-single-bag-weight');
+    if (wInput) wInput.value = "";
+  }
+}
+
+/** ⚖️ 即時試算田間秤重總淨重（數量 × 單粒重量） */
+function updateFieldBagTotalWeight() {
+  const count   = parseFloat(document.getElementById('vh-count')?.value) || 0;
+  const singleW = parseFloat(document.getElementById('vh-single-bag-weight')?.value) || 0;
+  const hint    = document.getElementById('vh-field-bag-total-hint');
+  if (hint) {
+    const total = Math.round(count * singleW * 10) / 10;
+    hint.innerHTML = `預估總淨重：<b>${total.toLocaleString()}</b> KG（${count} 粒 × ${singleW} KG）`;
+  }
+}
 </script>
 </body>
 </html>
