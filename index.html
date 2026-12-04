@@ -608,6 +608,8 @@
       <div id="liff-today-prints-list" style="display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto;">
           <div style="text-align: center; color: var(--sub-text); padding: 20px; font-size: 13px;">切換至此分頁自動載入今日紀錄...</div>
       </div>
+  </div>
+
   <!-- 3. 過磅紀錄分頁（連動印標） -->
   <div id="form-weigh" class="form-section">
       <h3 style="color: #0d6efd;">⚖️過磅紀錄 (連動印標)⚖️</h3>
@@ -887,7 +889,7 @@ function updateDriverSelect(lineName) {
         }
     }
 
-    // 2. 第二優先：若無本機紀錄，用 LINE 顯示名稱智慧比對現有選單（支援包含比對，如 "劉文生 A Sanh" 命中 "劉文生"）
+    // 2. 第二優先：若無本機紀錄，用 LINE 顯示名稱智慧比對現有選單
     if (!matchedValue && cleanLineName) {
         for (var j = 0; j < driverSelect.options.length; j++) {
             var optVal = driverSelect.options[j].value;
@@ -904,7 +906,6 @@ function updateDriverSelect(lineName) {
         var newOpt = document.createElement('option');
         newOpt.value = cleanLineName;
         newOpt.text  = cleanLineName + " (LINE)";
-        // 插入在「自行輸入」之前
         var customOpt = driverSelect.querySelector('option[value="custom"]');
         if (customOpt) {
             driverSelect.insertBefore(newOpt, customOpt);
@@ -925,7 +926,6 @@ function updateDriverSelect(lineName) {
         }
         restoreSelection('plate', 'vds_plate');
 
-        // 同步帶入「採收印標」的運送司機與集貨員選單
         var vhDriver = document.getElementById('vh-driver');
         var vhCollector = document.getElementById('vh-collector');
         if (vhDriver && !vhDriver.value) vhDriver.value = matchedValue;
@@ -1017,6 +1017,7 @@ let liffHarvestMode = "CREATE";
 let liffEditingHarvestId = "";
 let liffWorkerListCache = [];
 let liffTodayPrintsCache = [];
+let liffPrintOwnerTab = "MINE"; // 'MINE' 或 'OTHERS'
 
 function initLiffHarvestTab() {
     const dateInput = document.getElementById('vh-date');
@@ -1130,7 +1131,7 @@ function submitLiffHarvestPrint() {
     if (!count || parseFloat(count) <= 0) return alert("❌ 請輸入正確的採收數量！");
 
     const isEdit = (liffHarvestMode === "EDIT" && liffEditingHarvestId);
-    const targetEditId = liffEditingHarvestId; // 🌟 先保留單號，避免 resetVhFormToCreate() 清空後取不到
+    const targetEditId = liffEditingHarvestId;
     const confirmText = isEdit
         ? `確認修改單據 #${targetEditId.slice(-4)} 並重新列印標籤？\n\n地號：${fieldId}\n品項：${itemType}\n數量：${count} ${unit}`
         : `確認送出採收登記並列印標籤？\n\n地號：${fieldId}\n品項：${itemType}\n數量：${count} ${unit}\n收貨人：${receiver}`;
@@ -1169,8 +1170,7 @@ function submitLiffHarvestPrint() {
             resetVhFormToCreate();
             loadLiffTodayPrints();
             if (data.labelHtml) {
-                // 🌟 傳入單號（新增取 data.harvestId，修改取 targetEditId），供 LINE 外部瀏覽器列印使用
-                openPrintPreviewModal(data.labelHtml, data.harvestId || targetEditId, "");
+                openPrintPreviewModal(data.labelHtml);
             }
         } else {
             alert("❌ 失敗：" + ((data && data.error) || "未知錯誤"));
@@ -1181,8 +1181,6 @@ function submitLiffHarvestPrint() {
         alert("⚠️ 連線失敗，請檢查網路後重試");
     });
 }
-
-let liffPrintOwnerTab = "MINE"; // 'MINE' 或 'OTHERS'
 
 function switchLiffPrintOwner(ownerTab) {
     liffPrintOwnerTab = ownerTab;
@@ -1206,7 +1204,6 @@ function loadLiffTodayPrints() {
 
     container.innerHTML = `<div style="text-align:center; color:#14442A; padding:16px; font-size:13px;">⏳ 正在讀取今日全部印標紀錄...</div>`;
 
-    // 帶入 role=管理層 取得當日所有人員的印標紀錄，再由前端分層顯示
     fetch(`${HARVEST_GAS_URL}?op=today_prints&driver=${encodeURIComponent(activeDriver)}&role=${encodeURIComponent('管理層')}`)
         .then(res => res.json())
         .then(json => {
@@ -1427,8 +1424,7 @@ function executeLiffReprint(harvestId, targetSeq) {
         document.getElementById('loading-mask').style.display = 'none';
         if (data && data.success && data.labelHtml) {
             showToast("🖨️ 補印標籤已準備好！");
-            // 🌟 傳入單號與指定序號，確保在 LINE 內點擊「立即列印」跳轉外部瀏覽器時能精準帶出對應張數
-            openPrintPreviewModal(data.labelHtml, harvestId, targetSeq);
+            openPrintPreviewModal(data.labelHtml);
         } else {
             alert("❌ 補印失敗：" + ((data && data.error) || "未知錯誤"));
         }
@@ -1438,8 +1434,6 @@ function executeLiffReprint(harvestId, targetSeq) {
         alert("⚠️ 連線失敗，請檢查網路");
     });
 }
-let currentPrintHarvestId = "";
-let currentPrintTargetSeq = "";
 
 let currentRawLabelHtml = "";
 
@@ -1453,7 +1447,6 @@ function openPrintPreviewModal(labelHtml) {
 }
 
 function triggerIframePrint() {
-    // 🌟 若在 LINE 內建瀏覽器中，直接把後端原始 labelHtml 透過 #html= 帶給同目錄的 print.html（0.1秒秒開，格式 100% 與後端一致）
     if (typeof liff !== 'undefined' && liff.isInClient() && currentRawLabelHtml) {
         const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1) + 'print.html';
         const targetUrl = `${baseUrl}#html=${encodeURIComponent(currentRawLabelHtml)}`;
@@ -1558,7 +1551,6 @@ function loadLiffPendingWeigh() {
     document.getElementById('btn-liff-weigh-submit').disabled = true;
     container.innerHTML = `<div style="text-align:center; color:#0d6efd; padding:20px; font-weight:bold;">⏳ 正在讀取全部待過磅單據...</div>`;
 
-    // 帶入 role=管理層 取得所有待過磅車次，再於前端分「我的車次」與「其他人車次」
     fetch(`${HARVEST_GAS_URL}?op=pending_weigh&driver=${encodeURIComponent(driver)}&role=${encodeURIComponent('管理層')}`)
         .then(res => res.json())
         .then(json => {
@@ -1727,7 +1719,7 @@ function submitLiffLinkedWeigh() {
 
     const selItems   = liffPendingList.filter(item => liffSelectedIds.includes(String(item.id)));
     const fieldId    = String(selItems[0].fieldId || '').trim().toUpperCase();
-    const cardDriver = selItems[0].driver || activeOperator; // 保留原單據司機（代為過磅時也能正確對應）
+    const cardDriver = selItems[0].driver || activeOperator;
     const totalBags  = selItems.reduce((sum, item) => sum + (parseFloat(item.count) || 0), 0);
     const grossVal   = liffWeighMode === 'TARE' ? (parseFloat(selItems[0].gross) || 0) : weight;
 
