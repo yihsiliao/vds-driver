@@ -1108,17 +1108,31 @@ function selectVhItem(btn, itemName) {
     const parentTabId = btn.parentElement ? btn.parentElement.id : '';
     const unitSelect = document.getElementById('vh-unit');
     if (unitSelect) {
+        unitSelect.disabled = false;
+        unitSelect.style.opacity = "1";
+        unitSelect.style.cursor = "pointer";
+
         if (parentTabId === 'tab-bag') {
-            unitSelect.value = "太空包";
-            unitSelect.disabled = true;
-            unitSelect.style.opacity = "0.75";
-            unitSelect.style.cursor = "not-allowed";
+            Array.from(unitSelect.options).forEach(opt => {
+                const isBagOpt = (opt.value === "太空包" || opt.value === "太空包(田間秤重)");
+                opt.hidden = !isBagOpt;
+                opt.disabled = !isBagOpt;
+            });
+            if (unitSelect.value !== "太空包" && unitSelect.value !== "太空包(田間秤重)") {
+                unitSelect.value = "太空包";
+            }
         } else if (parentTabId === 'tab-box' || parentTabId === 'tab-color') {
-            unitSelect.disabled = false;
-            unitSelect.style.opacity = "1";
-            unitSelect.style.cursor = "pointer";
+            Array.from(unitSelect.options).forEach(opt => {
+                const isBagOpt = (opt.value === "太空包" || opt.value === "太空包(田間秤重)");
+                opt.hidden = isBagOpt;
+                opt.disabled = isBagOpt;
+            });
             unitSelect.value = String(itemName || '').includes('元氣') ? "元氣箱" : "VDS箱";
         }
+    }
+
+    if (typeof onVhUnitChange === 'function') {
+        onVhUnitChange();
     }
 }
 
@@ -1139,10 +1153,18 @@ function resetVhFormToCreate() {
 
     const unitSelect = document.getElementById('vh-unit');
     if (unitSelect) {
+        Array.from(unitSelect.options).forEach(opt => {
+            opt.hidden = false;
+            opt.disabled = false;
+        });
         unitSelect.selectedIndex = 0;
         unitSelect.disabled = false;
         unitSelect.style.opacity = "1";
         unitSelect.style.cursor = "pointer";
+    }
+
+    if (typeof onVhUnitChange === 'function') {
+        onVhUnitChange();
     }
 
     document.querySelectorAll('.vh-item-btn').forEach(b => b.classList.remove('selected'));
