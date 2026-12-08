@@ -713,7 +713,7 @@
       </div>
   </div>
 
-  <div id="status" class="notranslate">系統就緒 v73.0 (印標＋過磅全連動版)</div>
+  <div id="status" class="notranslate">系統就緒 v75.0 </div>
 </div>
 
 <!-- 🌐 Google 網站翻譯初始化腳本（繁體中文原文 -> 越南文 vi / 印尼文 id） -->
@@ -1090,34 +1090,71 @@ function loadLiffWorkerList() {
     const collectorSelect = document.getElementById('vh-collector');
     if (!driverSelect || !collectorSelect) return;
 
+    const DEFAULT_WORKERS = ["劉文生", "阮謝練", "郭文統", "陳衍介", "黃庭霖", "張功維"];
     const activeDriver = getCurrentActiveDriver();
+
     const fillOptions = (list) => {
-        const merged = Array.from(new Set([...(list || []), ...(activeDriver ? [activeDriver] : [])]));
+        const prevDriver    = driverSelect.value;
+        const prevCollector = collectorSelect.value;
+
+        const merged = Array.from(new Set([
+            ...(Array.isArray(list) && list.length > 0 ? list : DEFAULT_WORKERS),
+            ...(activeDriver ? [activeDriver] : [])
+        ]));
+
         const html = '<option value="">-- 請選擇人員 --</option>' +
                      merged.map(n => `<option value="${n}">${n}</option>`).join('');
-        driverSelect.innerHTML = html;
+
+        driverSelect.innerHTML    = html;
         collectorSelect.innerHTML = html;
-        if (activeDriver && merged.includes(activeDriver)) {
-            if (!driverSelect.value) driverSelect.value = activeDriver;
-            if (!collectorSelect.value) collectorSelect.value = activeDriver;
+
+        if (prevDriver && merged.includes(prevDriver)) {
+            driverSelect.value = prevDriver;
+        } else if (activeDriver && merged.includes(activeDriver)) {
+            driverSelect.value = activeDriver;
+        }
+
+        if (prevCollector && merged.includes(prevCollector)) {
+            collectorSelect.value = prevCollector;
+        } else if (activeDriver && merged.includes(activeDriver)) {
+            collectorSelect.value = activeDriver;
         }
     };
 
-    if (liffWorkerListCache.length > 0) {
-        fillOptions(liffWorkerListCache);
-        return;
+    // 1. 優先讀取記憶體或 localStorage 快取（0 毫秒秒開，絕不卡在「載入中...」）
+    if (liffWorkerListCache.length === 0) {
+        try {
+            const savedList = JSON.parse(localStorage.getItem('vds_worker_list_cache') || '[]');
+            if (Array.isArray(savedList) && savedList.length > 0) {
+                liffWorkerListCache = savedList;
+            }
+        } catch (e) {}
     }
 
-    fetch(`${HARVEST_GAS_URL}?op=worker_list`)
+    if (liffWorkerListCache.length > 0) {
+        fillOptions(liffWorkerListCache);
+    } else {
+        fillOptions(DEFAULT_WORKERS);
+    }
+
+    // 2. 背景靜默向後端抓取最新名單（加上 6 秒逾時保護，避免網路卡死）
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+    fetch(`${HARVEST_GAS_URL}?op=worker_list`, { signal: controller.signal })
         .then(res => res.json())
         .then(json => {
-            if (json && json.success && Array.isArray(json.data)) {
+            clearTimeout(timeoutId);
+            if (json && json.success && Array.isArray(json.data) && json.data.length > 0) {
                 liffWorkerListCache = json.data;
+                try {
+                    localStorage.setItem('vds_worker_list_cache', JSON.stringify(json.data));
+                } catch (e) {}
                 fillOptions(json.data);
             }
         })
         .catch(() => {
-            fillOptions(["劉文生", "阮謝練", "郭文統", "林冠宇", "陳衍介", "黃庭霖", "張功維"]);
+            clearTimeout(timeoutId);
         });
 }
 
